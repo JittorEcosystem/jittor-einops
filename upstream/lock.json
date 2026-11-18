@@ -5,5 +5,10 @@
   "version": "v0.8.2",
   "commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
   "snapshot": false,
-  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+  "examples": {
+    "docs_src/1-einops-basics.ipynb": "file",
+    "docs_src/2-einops-for-deep-learning.ipynb": "file",
+    "docs_src/3-einmix-layer.ipynb": "file"
+  },
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
 }

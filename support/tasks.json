@@ -1,6 +1,14 @@
 {
-  "examples/rearrange.py": {
-    "zh": "rearrange / reduce / repeat",
-    "en": "rearrange, reduce and repeat"
+  "docs_src/1-einops-basics.ipynb": {
+    "zh": "einops 基础",
+    "en": "einops basics"
+  },
+  "docs_src/2-einops-for-deep-learning.ipynb": {
+    "zh": "深度学习的 einops 用法",
+    "en": "einops for deep learning"
+  },
+  "docs_src/3-einmix-layer.ipynb": {
+    "zh": "einmix 层",
+    "en": "the einmix layer"
   }
 }

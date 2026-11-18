@@ -4,19 +4,75 @@
   "in_scope": [
     "the pinned einops checkout (1f2268c55a25e1d422680a2f22a4c71f4faa7f3d)",
     "Pure Python and dependency-free yet nearly everywhere: the cheapest compat canary for rearrange/reduce/repeat shape and stride semantics",
+    "the official upstream examples at that commit",
     "the declared support boundary and validation state"
   ],
   "out_of_scope": [
-    "modifying the upstream checkout",
+    "modifying or copying the upstream checkout",
     "device support claims without a recorded run",
     "ROCm"
   ],
   "cases": [
     {
-      "id": "rearrange",
+      "id": "basics",
+      "example": "docs_src/1-einops-basics.ipynb",
       "title": {
-        "zh": "rearrange / reduce / repeat",
-        "en": "rearrange, reduce and repeat"
+        "zh": "einops 基础",
+        "en": "einops basics"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "deep-learning",
+      "example": "docs_src/2-einops-for-deep-learning.ipynb",
+      "title": {
+        "zh": "深度学习的 einops 用法",
+        "en": "einops for deep learning"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "einmix",
+      "example": "docs_src/3-einmix-layer.ipynb",
+      "title": {
+        "zh": "einmix 层",
+        "en": "the einmix layer"
       },
       "official_paths": [],
       "backends": {
