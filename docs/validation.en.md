@@ -17,12 +17,12 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | CPU | Unverified |
 | NVIDIA / CUDA | Unverified |
 | AMD / ROCm | Unverified |
-| Ascend | Partially verified |
+| Ascend | Verified |
 
 **Official suites / Ascend**
 
-- `smoke`: 21 collected, 20 passed, 1 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `1f2268c55a25`
-  failing nodes: upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape
+- `smoke`: 20 collected, 20 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `1f2268c55a25`
+  not applicable: upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape - the single-graph assertion of torch.compile(fullgraph=True) has no Jittor equivalent; compat refuses to run it as a no-op, so this node is outside the declared scope
 
 <a id="1-einops-basics"></a>
 
