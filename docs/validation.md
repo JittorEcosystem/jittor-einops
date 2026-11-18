@@ -21,7 +21,7 @@
 
 **官方套件 / Ascend**
 
-- `smoke`：采集 21、通过 20、失败 1、跳过 0；硬件 Ascend 910B3；commit `1f2268c55a25`
+- `smoke`：采集 21、通过 20、失败 1、跳过 0；硬件 Ascend 910B3 (probe)；commit `1f2268c55a25`
   失败节点：upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape
 
 <a id="1-einops-basics"></a>
