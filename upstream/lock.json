@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "package": "einops",
+  "repository": "https://github.com/arogozhnikov/einops",
+  "version": "v0.8.2",
+  "commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+  "snapshot": false,
+  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+}

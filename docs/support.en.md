@@ -1,8 +1,10 @@
-# Support
+# Feature and hardware support
 
-The state is the declared support boundary, not what this checkout has run; every row's evidence is on the validation page.
+[中文](support.md) · [English](support.en.md)
 
-| id | task | state |
-| --- | --- | --- |
-| `unit-tests` | Host contracts (pin / documentation generation / packaging) | verified |
-| `rearrange` | rearrange, reduce and repeat | unverified |
+Unit tests first, then the common core tasks. A state is the declared support boundary, not what this checkout has run.
+
+| Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+| --- | --- | --- | --- | --- |
+| [Unit tests](testing.md) | Verified | Unverified | Unverified | Unverified |
+| [rearrange, reduce and repeat](../examples/rearrange.py) | Unverified | Unverified | Not applicable | Unverified |
