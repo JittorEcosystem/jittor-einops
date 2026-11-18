@@ -26,7 +26,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "1-einops-basics:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite docs_src/1-einops-basics.ipynb"
         },
         "rocm": {
           "status": "not_applicable",
@@ -53,7 +56,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "2-einops-for-deep-learning:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite docs_src/2-einops-for-deep-learning.ipynb"
         },
         "rocm": {
           "status": "not_applicable",
@@ -80,7 +86,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "3-einmix-layer:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite docs_src/3-einmix-layer.ipynb"
         },
         "rocm": {
           "status": "not_applicable",
@@ -107,7 +116,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "4-pack-and-unpack:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite docs_src/4-pack-and-unpack.ipynb"
         },
         "rocm": {
           "status": "not_applicable",

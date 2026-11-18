@@ -33,7 +33,9 @@ Upstream example: [`docs_src/1-einops-basics.ipynb`](https://github.com/arogozhn
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite docs_src/1-einops-basics.ipynb |
+
+Evidence: `1-einops-basics:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -46,7 +48,9 @@ Upstream example: [`docs_src/2-einops-for-deep-learning.ipynb`](https://github.c
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite docs_src/2-einops-for-deep-learning.ipynb |
+
+Evidence: `2-einops-for-deep-learning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -59,7 +63,9 @@ Upstream example: [`docs_src/3-einmix-layer.ipynb`](https://github.com/arogozhni
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite docs_src/3-einmix-layer.ipynb |
+
+Evidence: `3-einmix-layer:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -72,6 +78,8 @@ Upstream example: [`docs_src/4-pack-and-unpack.ipynb`](https://github.com/arogoz
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Verified | official suite docs_src/4-pack-and-unpack.ipynb |
+
+Evidence: `4-pack-and-unpack:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
