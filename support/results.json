@@ -5,5 +5,70 @@
     "skipped": 0,
     "command": "python tools/run_host_tests.py"
   },
-  "official_runs": {}
+  "official_runs": {},
+  "suites": {
+    "smoke:ascend": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "einops/tests/test_ops.py"
+        ]
+      },
+      "command": [
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-smoke.json.junit.xml",
+        "/beegfs/home/yizhang/projects/JittorEcosystem/jittor-einops/upstream/snapshot/einops/tests/test_ops.py"
+      ],
+      "exit_code": 1,
+      "nodes": [
+        "upstream.snapshot.einops.tests.test_ops::test_collapsed_ellipsis_errors_out",
+        "upstream.snapshot.einops.tests.test_ops::test_ellipsis_ops_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_ellipsis_ops_imperative",
+        "upstream.snapshot.einops.tests.test_ops::test_rearrange_consistency_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_rearrange_permutations_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_stress_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_with_callable_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_enumerating_directions",
+        "upstream.snapshot.einops.tests.test_ops::test_concatenations_and_stacking",
+        "upstream.snapshot.einops.tests.test_ops::test_gradients_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_tiling_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_tiling_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_anonymous_axes",
+        "upstream.snapshot.einops.tests.test_ops::test_list_inputs",
+        "upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_imperatives_booleans"
+      ],
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "upstream_version": "v0.8.2",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "einops": "0.8.2"
+      },
+      "recorded_at": "2026-11-18T14:09:27.905053+00:00",
+      "collected": 21,
+      "passed": 20,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0,
+      "failed_nodes": [
+        "upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape"
+      ]
+    }
+  }
 }

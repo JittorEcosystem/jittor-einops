@@ -14,10 +14,15 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 | Device | Result |
 | --- | --- |
-| CPU | Verified |
+| CPU | Unverified |
 | NVIDIA / CUDA | Unverified |
 | AMD / ROCm | Unverified |
-| Ascend | Unverified |
+| Ascend | Partially verified |
+
+**Official suites / Ascend**
+
+- `smoke`: 21 collected, 20 passed, 1 failed, 0 skipped; hardware Ascend 910B3; commit `1f2268c55a25`
+  failing nodes: upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape
 
 <a id="1-einops-basics"></a>
 
