@@ -12,8 +12,8 @@ modifies no upstream code.
 | Component | Pinned version |
 |---|---|
 | einops | v0.8.2 / `1f2268c5` |
-| Jittor core | 2.0.2 / `c5af1af9` |
-| jittor-compat | 2.0.2 / `c5af1af9` |
+| Jittor core | 2.0.2 / `46ab3ae9` |
+| jittor-compat | 2.0.2 / `46ab3ae9` |
 | This adapter | 2.0.0.dev1 (development) |
 
 **10 host contracts and tooling tests** pass (pin agreement, task/scope
