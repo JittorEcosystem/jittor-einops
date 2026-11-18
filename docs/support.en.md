@@ -2,11 +2,11 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Unit tests first, then the common core tasks. A state is the declared support boundary; it becomes verified only after a real run bound to the current pin.
+Unit tests first, then the common core tasks. A state is upgraded only after a real run bound to the current pin.
 
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [Unit tests](testing.md) | Verified | Unverified | Unverified | Unverified |
+| [Unit tests](testing.md) | Unverified | Unverified | Unverified | Partially verified |
 | [einops basics](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb) | Unverified | Unverified | Not applicable | Unverified |
 | [einops for deep learning](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb) | Unverified | Unverified | Not applicable | Unverified |
 | [the einmix layer](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb) | Unverified | Unverified | Not applicable | Unverified |
