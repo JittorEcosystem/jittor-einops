@@ -8,5 +8,11 @@
     "einsum": [
       "einops/tests/test_einsum.py"
     ]
+  },
+  "not_applicable": {
+    "test_torch_compile_with_dynamic_shape": {
+      "zh": "torch.compile(fullgraph=True) 的单图断言在 Jittor 上没有对应概念；compat 明确拒绝把它当作 no-op，因此该节点不计入本仓声明的范围",
+      "en": "the single-graph assertion of torch.compile(fullgraph=True) has no Jittor equivalent; compat refuses to run it as a no-op, so this node is outside the declared scope"
+    }
   }
 }
