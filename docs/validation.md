@@ -19,7 +19,7 @@
 | AMD / ROCm | 未验证 |
 | Ascend | 未验证 |
 
-<a id="basics"></a>
+<a id="1-einops-basics"></a>
 
 ## einops 基础
 
@@ -32,7 +32,7 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
-<a id="deep-learning"></a>
+<a id="2-einops-for-deep-learning"></a>
 
 ## 深度学习的 einops 用法
 
@@ -45,11 +45,24 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
-<a id="einmix"></a>
+<a id="3-einmix-layer"></a>
 
 ## einmix 层
 
 上游示例: [`docs_src/3-einmix-layer.ipynb`](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb)
+
+| 设备 | 结果 | 未覆盖范围 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+<a id="4-pack-and-unpack"></a>
+
+## 打包与解包
+
+上游示例: [`docs_src/4-pack-and-unpack.ipynb`](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb)
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |

@@ -14,7 +14,7 @@
   ],
   "cases": [
     {
-      "id": "basics",
+      "id": "1-einops-basics",
       "example": "docs_src/1-einops-basics.ipynb",
       "title": {
         "zh": "einops 基础",
@@ -41,7 +41,7 @@
       }
     },
     {
-      "id": "deep-learning",
+      "id": "2-einops-for-deep-learning",
       "example": "docs_src/2-einops-for-deep-learning.ipynb",
       "title": {
         "zh": "深度学习的 einops 用法",
@@ -68,11 +68,38 @@
       }
     },
     {
-      "id": "einmix",
+      "id": "3-einmix-layer",
       "example": "docs_src/3-einmix-layer.ipynb",
       "title": {
         "zh": "einmix 层",
         "en": "the einmix layer"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "4-pack-and-unpack",
+      "example": "docs_src/4-pack-and-unpack.ipynb",
+      "title": {
+        "zh": "打包与解包",
+        "en": "pack and unpack"
       },
       "official_paths": [],
       "backends": {
