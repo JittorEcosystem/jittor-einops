@@ -21,8 +21,7 @@
 
 **官方套件 / Ascend**
 
-- `smoke`：采集 20、通过 20、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `1f2268c55a25`
-  不适用：upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape — torch.compile(fullgraph=True) 的单图断言在 Jittor 上没有对应概念；compat 明确拒绝把它当作 no-op，因此该节点不计入本仓声明的范围
+- `smoke`：采集 21、通过 21、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `1f2268c55a25`
 
 <a id="1-einops-basics"></a>
 
