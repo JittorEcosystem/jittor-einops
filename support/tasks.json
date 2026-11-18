@@ -10,5 +10,9 @@
   "docs_src/3-einmix-layer.ipynb": {
     "zh": "einmix 层",
     "en": "the einmix layer"
+  },
+  "docs_src/4-pack-and-unpack.ipynb": {
+    "zh": "打包与解包",
+    "en": "pack and unpack"
   }
 }
