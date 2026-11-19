@@ -47,7 +47,9 @@ Upstream example: [`docs_src/2-einops-for-deep-learning.ipynb`](https://github.c
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The unchanged notebook completed with Torch owned by Jittor's compatibility frontend and zero bytes of peak CUDA allocation. Tensor operations need a rerun with explicit CUDA placement. |
+| NVIDIA / CUDA | Verified | All tutorial cells ran on one RTX 4090. The original NumPy-derived input was placed on CUDA for rearrangement, reduction and backpropagation. The CUDA gradient sum was 320.0 with zero backend fallback attempts. |
+
+Evidence: `example:2-einops-for-deep-learning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
@@ -62,7 +64,7 @@ Upstream example: [`docs_src/3-einmix-layer.ipynb`](https://github.com/arogozhni
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The unchanged notebook completed with Torch owned by Jittor's compatibility frontend and zero bytes of peak CUDA allocation. Tensor operations need a rerun with explicit CUDA placement. |
+| NVIDIA / CUDA | Unverified | The stock EinMix TokenMixer uses the hid axis name with a hidden keyword. A scratch copy corrected those two keywords. All eight tutorial layers then passed forward and input-gradient checks on one RTX 4090 with zero backend fallback attempts. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
@@ -77,9 +79,9 @@ Upstream example: [`docs_src/4-pack-and-unpack.ipynb`](https://github.com/arogoz
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite docs_src/4-pack-and-unpack.ipynb |
+| NVIDIA / CUDA | Verified | All tutorial cells ran in the RTX 4090 environment. The detection example's input was explicitly placed on CUDA. The original and pack/unpack implementations returned seven CUDA tensors and passed the notebook's elementwise comparisons with zero backend fallback attempts. |
 
-Evidence: `4-pack-and-unpack:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+Evidence: `example:4-pack-and-unpack:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official notebook docs_src/4-pack-and-unpack.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 

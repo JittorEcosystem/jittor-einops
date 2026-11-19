@@ -47,7 +47,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 原样复跑完成，Jittor 兼容前端已接管 Torch 命名空间，CUDA 分配峰值为 0。待通过明确的 CUDA 配置复验张量运算。 |
+| NVIDIA / CUDA | 已验证 | RTX 4090 上执行教程的全部代码单元。将 NumPy 派生的原始输入移到 CUDA，完成重排、归约和反向传播。CUDA 梯度总和为 320.0，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:2-einops-for-deep-learning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
@@ -62,7 +64,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 原样复跑完成，Jittor 兼容前端已接管 Torch 命名空间，CUDA 分配峰值为 0。待通过明确的 CUDA 配置复验张量运算。 |
+| NVIDIA / CUDA | 未验证 | 教程的原始 EinMix TokenMixer 使用 hid 轴名，传入的关键字为 hidden。修正暂存副本的两处关键字后，单张 RTX 4090 上的 8 个教程层均通过前向和输入梯度检查，后端回退 0 次。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
@@ -77,9 +79,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite docs_src/4-pack-and-unpack.ipynb |
+| NVIDIA / CUDA | 已验证 | RTX 4090 上执行教程的全部代码单元。检测样例输入显式放在 CUDA 上，原始和 pack/unpack 实现均返回 7 个 CUDA 张量，通过 notebook 的逐项一致性比较，后端回退 0 次。 |
 
-证据：`support/results.json` 的 `4-pack-and-unpack:cuda`（`python tools/run_upstream_tests.py` 生成）。
+证据：`support/results.json` 的 `example:4-pack-and-unpack:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/4-pack-and-unpack.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
