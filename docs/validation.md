@@ -36,7 +36,9 @@
 
 证据：`support/results.json` 的 `1-einops-basics:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+
+证据：`support/results.json` 的 `example:1-einops-basics:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="2-einops-for-deep-learning"></a>
 
@@ -51,7 +53,9 @@
 
 证据：`support/results.json` 的 `2-einops-for-deep-learning:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+
+证据：`support/results.json` 的 `example:2-einops-for-deep-learning:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="3-einmix-layer"></a>
 
@@ -66,7 +70,9 @@
 
 证据：`support/results.json` 的 `3-einmix-layer:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+
+证据：`support/results.json` 的 `example:3-einmix-layer:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="4-pack-and-unpack"></a>
 
@@ -81,4 +87,6 @@
 
 证据：`support/results.json` 的 `4-pack-and-unpack:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official notebook docs_src/4-pack-and-unpack.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+
+证据：`support/results.json` 的 `example:4-pack-and-unpack:ascend`（`python tools/run_upstream_tests.py` 生成）。
