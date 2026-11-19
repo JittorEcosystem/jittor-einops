@@ -32,9 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite docs_src/1-einops-basics.ipynb |
-
-证据：`support/results.json` 的 `1-einops-basics:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 不适用 | 上游基础教程使用 NumPy 数组，共 52 个代码单元。固定版本复跑完成，CUDA 分配峰值为 0。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
@@ -49,9 +47,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite docs_src/2-einops-for-deep-learning.ipynb |
-
-证据：`support/results.json` 的 `2-einops-for-deep-learning:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 原样复跑完成，Jittor 兼容前端已接管 Torch 命名空间，CUDA 分配峰值为 0。待通过明确的 CUDA 配置复验张量运算。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
@@ -66,9 +62,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 已验证 | official suite docs_src/3-einmix-layer.ipynb |
-
-证据：`support/results.json` 的 `3-einmix-layer:cuda`（`python tools/run_upstream_tests.py` 生成）。
+| NVIDIA / CUDA | 未验证 | 原样复跑完成，Jittor 兼容前端已接管 Torch 命名空间，CUDA 分配峰值为 0。待通过明确的 CUDA 配置复验张量运算。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 

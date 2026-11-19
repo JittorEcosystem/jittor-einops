@@ -7,7 +7,7 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
 | [Unit tests](testing.md) | Unverified | Unverified | Unverified | Verified |
-| [einops basics](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb) | Unverified | Verified | Not applicable | Verified |
-| [einops for deep learning](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb) | Unverified | Verified | Not applicable | Verified |
-| [the einmix layer](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb) | Unverified | Verified | Not applicable | Verified |
+| [einops basics](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb) | Unverified | Not applicable | Not applicable | Verified |
+| [einops for deep learning](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb) | Unverified | Unverified | Not applicable | Verified |
+| [the einmix layer](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb) | Unverified | Unverified | Not applicable | Verified |
 | [pack and unpack](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb) | Unverified | Verified | Not applicable | Verified |

@@ -32,9 +32,7 @@ Upstream example: [`docs_src/1-einops-basics.ipynb`](https://github.com/arogozhn
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite docs_src/1-einops-basics.ipynb |
-
-Evidence: `1-einops-basics:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Not applicable | The upstream basics notebook uses NumPy arrays. All 52 code cells completed at the pinned revisions, with zero bytes of peak CUDA allocation. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
@@ -49,9 +47,7 @@ Upstream example: [`docs_src/2-einops-for-deep-learning.ipynb`](https://github.c
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite docs_src/2-einops-for-deep-learning.ipynb |
-
-Evidence: `2-einops-for-deep-learning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The unchanged notebook completed with Torch owned by Jittor's compatibility frontend and zero bytes of peak CUDA allocation. Tensor operations need a rerun with explicit CUDA placement. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
@@ -66,9 +62,7 @@ Upstream example: [`docs_src/3-einmix-layer.ipynb`](https://github.com/arogozhni
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite docs_src/3-einmix-layer.ipynb |
-
-Evidence: `3-einmix-layer:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The unchanged notebook completed with Torch owned by Jittor's compatibility frontend and zero bytes of peak CUDA allocation. Tensor operations need a rerun with explicit CUDA placement. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
