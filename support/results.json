@@ -251,8 +251,8 @@
       "device": "ascend",
       "hardware": "Ascend 910B3",
       "hardware_source": "probe",
-      "hardware_probe": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.5.1                   Version: 25.5.1                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 0     910B3               | OK            | 97.5        36                0    / 0             |\n| 0                         | 0000:C1:00.0  | 0           0    / 0          3428 / 65536         |\n+===========================+===============+====================================================+\n| 1     910B3               | OK            | 88.8        35                0    / 0             |\n| 0                         | 0000:C2:00.0  | 0           0    / 0          57279/ 65536         |\n+===========================+===============+====================================================+\n| 2     910B3               | OK            | 87.5        37                0    / 0             |\n| 0                         | 0000:81:00.0  | 0           0    / 0          3471 / 65536         |\n+===========================+===============+====================================================+\n| 3     910B3               | OK            | 95.4        36                0    / 0             |\n| 0                         | 0000:82:00.0  | 0           0    / 0          3463 / 65536         |\n+===========================+===============+====================================================+\n| 4     910B3               | OK            | 94.3        42                0    / 0             |\n| 0                         | 0000:01:00.0  | 0           0    / 0          60593/ 65536         |\n+===========================+===============+====================================================+\n| 5     910B3               | OK            | 95.2        41                0    / 0             |\n| 0                         | 0000:02:00.0  | 0           0    / 0          3755 / 65536         |\n+===========================+===============+====================================================+\n| 6     910B3               | OK            | 90.5        44                0    / 0             |\n| 0                         | 0000:41:00.0  | 0           0    / 0          3467 / 65536         |\n+===========================+===============+====================================================+\n| 7     910B3               | OK            | 92.4        42                0    / 0             |\n| 0                         | 0000:42:00.0  | 0           0    / 0          60585/ 65536         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| No running processes found in NPU 0                                                            |\n+===========================+===============+====================================================+\n| 1       0                 | 177980        | VLLMEngineCor            | 53761                   |\n+===========================+===============+====================================================+\n| No running processes found in NPU 2                                                            |\n+===========================+===============+====================================================+\n| No running processes found in NPU 3                                                            |\n+===========================+===========",
-      "framework_commit": "e172580fd985390d48e83df4458d2a8436240213",
+      "hardware_probe": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.5.1                   Version: 25.5.1                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 0     910B3               | OK            | 98.0        37                0    / 0             |\n| 0                         | 0000:C1:00.0  | 0           0    / 0          3550 / 65536         |\n+===========================+===============+====================================================+\n| 1     910B3               | OK            | 89.2        36                0    / 0             |\n| 0                         | 0000:C2:00.0  | 0           0    / 0          57279/ 65536         |\n+===========================+===============+====================================================+\n| 2     910B3               | OK            | 87.9        39                0    / 0             |\n| 0                         | 0000:81:00.0  | 0           0    / 0          3471 / 65536         |\n+===========================+===============+====================================================+\n| 3     910B3               | OK            | 95.6        37                0    / 0             |\n| 0                         | 0000:82:00.0  | 0           0    / 0          3427 / 65536         |\n+===========================+===============+====================================================+\n| 4     910B3               | OK            | 94.5        43                0    / 0             |\n| 0                         | 0000:01:00.0  | 0           0    / 0          60593/ 65536         |\n+===========================+===============+====================================================+\n| 5     910B3               | OK            | 95.3        41                0    / 0             |\n| 0                         | 0000:02:00.0  | 0           0    / 0          3754 / 65536         |\n+===========================+===============+====================================================+\n| 6     910B3               | OK            | 90.6        44                0    / 0             |\n| 0                         | 0000:41:00.0  | 0           0    / 0          3468 / 65536         |\n+===========================+===============+====================================================+\n| 7     910B3               | OK            | 92.4        43                0    / 0             |\n| 0                         | 0000:42:00.0  | 0           0    / 0          60585/ 65536         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| 0       0                 | 3286210       | python                   | 112                     |\n| 0       0                 | 3179338       | python                   | 114                     |\n+===========================+===============+====================================================+\n| 1       0                 | 177980        | VLLMEngineCor            | 53761                   |\n+===========================+===============+====================================================+\n| No running processes found in NPU 2                                                            |\n+===========================+===============+====================================================+\n| No running processes found in NPU 3   ",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
       "framework_repository": "https://github.com/uyzhang/jittor",
       "integration_branch": "task/compat-ascend-2.0.2",
       "suite": "smoke",
@@ -269,7 +269,7 @@
         "-p",
         "no:cacheprovider",
         "--junitxml",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/jittor-einops-smoke.json.junit.xml",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/F8-jittor-einops-smoke.json.junit.xml",
         "einops/tests/test_ops.py"
       ],
       "exit_code": 0,
@@ -307,13 +307,99 @@
         "jittor-compat": "2.0.2",
         "einops": "0.8.2"
       },
-      "recorded_at": "2026-11-19T06:03:53.787533+00:00",
+      "recorded_at": "2026-11-19T13:00:51.348220+00:00",
       "collected": 21,
       "passed": 21,
       "failed": 0,
       "skipped": 0,
       "errors": 0,
       "not_applicable_count": 0
+    }
+  },
+  "example_runs": {
+    "example:1-einops-basics:ascend": {
+      "schema_version": 1,
+      "kind": "example",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "hardware_source": "probe",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "upstream_path": "docs_src/1-einops-basics.ipynb",
+      "command": [
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/tmp-eco/run_nb.py",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-f7/1-einops-basics.executed.ipynb",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs"
+      ],
+      "exit_code": 0,
+      "cells_executed": 52,
+      "recorded_at": "2026-11-19T12:37:25.803244+00:00",
+      "scope": "official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3"
+    },
+    "example:2-einops-for-deep-learning:ascend": {
+      "schema_version": 1,
+      "kind": "example",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "hardware_source": "probe",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "upstream_path": "docs_src/2-einops-for-deep-learning.ipynb",
+      "command": [
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/tmp-eco/run_nb.py",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-f7/2-einops-for-deep-learning.executed.ipynb",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs"
+      ],
+      "exit_code": 0,
+      "cells_executed": 32,
+      "recorded_at": "2026-11-19T12:37:25.806231+00:00",
+      "scope": "official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3"
+    },
+    "example:3-einmix-layer:ascend": {
+      "schema_version": 1,
+      "kind": "example",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "hardware_source": "probe",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "upstream_path": "docs_src/3-einmix-layer.ipynb",
+      "command": [
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/tmp-eco/run_nb.py",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-f7/3-einmix-layer.executed.ipynb",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs"
+      ],
+      "exit_code": 0,
+      "cells_executed": 8,
+      "recorded_at": "2026-11-19T12:37:25.808805+00:00",
+      "scope": "official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3"
+    },
+    "example:4-pack-and-unpack:ascend": {
+      "schema_version": 1,
+      "kind": "example",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "hardware_source": "probe",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+      "upstream_path": "docs_src/4-pack-and-unpack.ipynb",
+      "command": [
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/tmp-eco/run_nb.py",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-f7/4-pack-and-unpack.executed.ipynb",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs"
+      ],
+      "exit_code": 0,
+      "cells_executed": 17,
+      "recorded_at": "2026-11-19T12:37:25.811110+00:00",
+      "scope": "official notebook docs_src/4-pack-and-unpack.ipynb executed end-to-end with nbclient on Ascend 910B3"
     }
   }
 }

@@ -36,7 +36,9 @@ Upstream example: [`docs_src/1-einops-basics.ipynb`](https://github.com/arogozhn
 
 Evidence: `1-einops-basics:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+
+Evidence: `example:1-einops-basics:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="2-einops-for-deep-learning"></a>
 
@@ -51,7 +53,9 @@ Upstream example: [`docs_src/2-einops-for-deep-learning.ipynb`](https://github.c
 
 Evidence: `2-einops-for-deep-learning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+
+Evidence: `example:2-einops-for-deep-learning:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="3-einmix-layer"></a>
 
@@ -66,7 +70,9 @@ Upstream example: [`docs_src/3-einmix-layer.ipynb`](https://github.com/arogozhni
 
 Evidence: `3-einmix-layer:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+
+Evidence: `example:3-einmix-layer:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="4-pack-and-unpack"></a>
 
@@ -81,4 +87,6 @@ Upstream example: [`docs_src/4-pack-and-unpack.ipynb`](https://github.com/arogoz
 
 Evidence: `4-pack-and-unpack:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Unverified | All configurations unverified |
+| Ascend | Verified | official notebook docs_src/4-pack-and-unpack.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+
+Evidence: `example:4-pack-and-unpack:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
