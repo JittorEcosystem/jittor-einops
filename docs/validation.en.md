@@ -2,13 +2,13 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Rendered from the same scope and evidence as the support table; every task has a fixed section.
+Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.
 
 [Feature and hardware support](support.en.md) · [Acceptance and reproduction](testing.en.md)
 
 <a id="unit-tests"></a>
 
-## Unit tests
+## Upstream unit tests
 
 Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
 
@@ -17,7 +17,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 | CPU | Unverified |
 | NVIDIA / CUDA | Unverified |
 | AMD / ROCm | Unverified |
-| Ascend | Verified |
+| Ascend | Passed |
 
 **Official suites / Ascend**
 
@@ -32,13 +32,13 @@ Upstream example: [`docs_src/1-einops-basics.ipynb`](https://github.com/arogozhn
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite docs_src/1-einops-basics.ipynb |
+| NVIDIA / CUDA | Passed | official suite docs_src/1-einops-basics.ipynb |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+| Ascend | Passed | official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
-Evidence: `1-einops-basics:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `1-einops-basics:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
-Evidence: `example:1-einops-basics:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `example:1-einops-basics:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="2-einops-for-deep-learning"></a>
 
@@ -49,13 +49,13 @@ Upstream example: [`docs_src/2-einops-for-deep-learning.ipynb`](https://github.c
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite docs_src/2-einops-for-deep-learning.ipynb |
+| NVIDIA / CUDA | Passed | official suite docs_src/2-einops-for-deep-learning.ipynb |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+| Ascend | Passed | official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
-Evidence: `2-einops-for-deep-learning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `2-einops-for-deep-learning:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
-Evidence: `example:2-einops-for-deep-learning:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `example:2-einops-for-deep-learning:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="3-einmix-layer"></a>
 
@@ -66,13 +66,13 @@ Upstream example: [`docs_src/3-einmix-layer.ipynb`](https://github.com/arogozhni
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite docs_src/3-einmix-layer.ipynb |
+| NVIDIA / CUDA | Passed | official suite docs_src/3-einmix-layer.ipynb |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+| Ascend | Passed | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
-Evidence: `3-einmix-layer:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `3-einmix-layer:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
-Evidence: `example:3-einmix-layer:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `example:3-einmix-layer:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
 <a id="4-pack-and-unpack"></a>
 
@@ -83,10 +83,10 @@ Upstream example: [`docs_src/4-pack-and-unpack.ipynb`](https://github.com/arogoz
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite docs_src/4-pack-and-unpack.ipynb |
+| NVIDIA / CUDA | Passed | official suite docs_src/4-pack-and-unpack.ipynb |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Verified | official notebook docs_src/4-pack-and-unpack.ipynb executed end-to-end with nbclient on Ascend 910B3 |
+| Ascend | Passed | official notebook docs_src/4-pack-and-unpack.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 
-Evidence: `4-pack-and-unpack:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `4-pack-and-unpack:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
-Evidence: `example:4-pack-and-unpack:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+See `example:4-pack-and-unpack:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
