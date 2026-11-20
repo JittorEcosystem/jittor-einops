@@ -31,7 +31,9 @@ Upstream example: [`docs_src/1-einops-basics.ipynb`](https://github.com/arogozhn
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Verified | Ran all 52 code cells of the unchanged NumPy basics tutorial on AMD EPYC CPU. The notebook's array equality assertion passed. |
+
+Evidence: `example:1-einops-basics:cpu` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | NVIDIA / CUDA | Not applicable | The upstream basics notebook uses NumPy arrays. All 52 code cells completed at the pinned revisions, with zero bytes of peak CUDA allocation. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3 |
@@ -46,7 +48,9 @@ Upstream example: [`docs_src/2-einops-for-deep-learning.ipynb`](https://github.c
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Verified | Ran all 32 code cells of the unchanged tutorial on AMD EPYC CPU. The Jittor Torch frontend executed tensor rearrangement, reduction, and backward with zero backend fallback attempts. |
+
+Evidence: `example:2-einops-for-deep-learning:cpu` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | NVIDIA / CUDA | Verified | All tutorial cells ran on one RTX 4090. The original NumPy-derived input was placed on CUDA for rearrangement, reduction and backpropagation. The CUDA gradient sum was 320.0 with zero backend fallback attempts. |
 
 Evidence: `example:2-einops-for-deep-learning:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
@@ -63,7 +67,7 @@ Upstream example: [`docs_src/3-einmix-layer.ipynb`](https://github.com/arogozhni
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Unverified | All eight stock notebook cells ran on the pinned framework. The supplemental CPU torch.randn input did not receive a leaf gradient. On Jittor 8d077bf3, a scratch copy with the two TokenMixer keywords corrected passed forward and input-gradient checks for all eight layers with zero backend fallback attempts. |
 | NVIDIA / CUDA | Unverified | The stock EinMix TokenMixer uses the hid axis name with a hidden keyword. A scratch copy corrected those two keywords. All eight tutorial layers then passed forward and input-gradient checks on one RTX 4090 with zero backend fallback attempts. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
@@ -78,7 +82,9 @@ Upstream example: [`docs_src/4-pack-and-unpack.ipynb`](https://github.com/arogoz
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Verified | Ran all 17 code cells of the unchanged tutorial on AMD EPYC CPU. The two detection-loss implementations passed the notebook's elementwise comparisons with zero backend fallback attempts. |
+
+Evidence: `example:4-pack-and-unpack:cpu` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | NVIDIA / CUDA | Verified | All tutorial cells ran in the RTX 4090 environment. The detection example's input was explicitly placed on CUDA. The original and pack/unpack implementations returned seven CUDA tensors and passed the notebook's elementwise comparisons with zero backend fallback attempts. |
 
 Evidence: `example:4-pack-and-unpack:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).

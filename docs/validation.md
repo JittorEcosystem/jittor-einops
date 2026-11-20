@@ -31,7 +31,9 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 已验证 | AMD EPYC CPU 上运行原版 NumPy 基础教程的 52 个代码单元。通过原 notebook 的数组一致性断言。 |
+
+证据：`support/results.json` 的 `example:1-einops-basics:cpu`（`python tools/run_upstream_tests.py` 生成）。
 | NVIDIA / CUDA | 不适用 | 上游基础教程使用 NumPy 数组，共 52 个代码单元。固定版本复跑完成，CUDA 分配峰值为 0。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3 |
@@ -46,7 +48,9 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 已验证 | AMD EPYC CPU 上运行原版教程的 32 个代码单元。Jittor Torch 兼容层执行张量重排、归约和反向传播，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:2-einops-for-deep-learning:cpu`（`python tools/run_upstream_tests.py` 生成）。
 | NVIDIA / CUDA | 已验证 | RTX 4090 上执行教程的全部代码单元。将 NumPy 派生的原始输入移到 CUDA，完成重排、归约和反向传播。CUDA 梯度总和为 320.0，后端回退 0 次。 |
 
 证据：`support/results.json` 的 `example:2-einops-for-deep-learning:cuda`（`python tools/run_upstream_tests.py` 生成）。
@@ -63,7 +67,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 未验证 | 锁定框架上运行了原版 notebook 的 8 个单元。补测时 CPU torch.randn 输入未获得叶子梯度。在 Jittor 8d077bf3 上，修正暂存副本的两处 TokenMixer 关键字后，8 个层的前向和输入梯度均通过，后端回退 0 次。 |
 | NVIDIA / CUDA | 未验证 | 教程的原始 EinMix TokenMixer 使用 hid 轴名，传入的关键字为 hidden。修正暂存副本的两处关键字后，单张 RTX 4090 上的 8 个教程层均通过前向和输入梯度检查，后端回退 0 次。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
@@ -78,7 +82,9 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 已验证 | AMD EPYC CPU 上运行原版教程的 17 个代码单元。两种检测损失实现通过 notebook 的逐项一致性断言，后端回退 0 次。 |
+
+证据：`support/results.json` 的 `example:4-pack-and-unpack:cpu`（`python tools/run_upstream_tests.py` 生成）。
 | NVIDIA / CUDA | 已验证 | RTX 4090 上执行教程的全部代码单元。检测样例输入显式放在 CUDA 上，原始和 pack/unpack 实现均返回 7 个 CUDA 张量，通过 notebook 的逐项一致性比较，后端回退 0 次。 |
 
 证据：`support/results.json` 的 `example:4-pack-and-unpack:cuda`（`python tools/run_upstream_tests.py` 生成）。

@@ -23,7 +23,13 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:1-einops-basics:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "scope": {
+            "zh": "AMD EPYC CPU 上运行原版 NumPy 基础教程的 52 个代码单元。通过原 notebook 的数组一致性断言。",
+            "en": "Ran all 52 code cells of the unchanged NumPy basics tutorial on AMD EPYC CPU. The notebook's array equality assertion passed."
+          }
         },
         "cuda": {
           "status": "not_applicable",
@@ -57,7 +63,13 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:2-einops-for-deep-learning:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "scope": {
+            "zh": "AMD EPYC CPU 上运行原版教程的 32 个代码单元。Jittor Torch 兼容层执行张量重排、归约和反向传播，后端回退 0 次。",
+            "en": "Ran all 32 code cells of the unchanged tutorial on AMD EPYC CPU. The Jittor Torch frontend executed tensor rearrangement, reduction, and backward with zero backend fallback attempts."
+          }
         },
         "cuda": {
           "status": "bounded_pass",
@@ -93,7 +105,11 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "unverified",
+          "scope": {
+            "zh": "锁定框架上运行了原版 notebook 的 8 个单元。补测时 CPU torch.randn 输入未获得叶子梯度。在 Jittor 8d077bf3 上，修正暂存副本的两处 TokenMixer 关键字后，8 个层的前向和输入梯度均通过，后端回退 0 次。",
+            "en": "All eight stock notebook cells ran on the pinned framework. The supplemental CPU torch.randn input did not receive a leaf gradient. On Jittor 8d077bf3, a scratch copy with the two TokenMixer keywords corrected passed forward and input-gradient checks for all eight layers with zero backend fallback attempts."
+          }
         },
         "cuda": {
           "status": "unverified",
@@ -127,7 +143,13 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:4-pack-and-unpack:cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "scope": {
+            "zh": "AMD EPYC CPU 上运行原版教程的 17 个代码单元。两种检测损失实现通过 notebook 的逐项一致性断言，后端回退 0 次。",
+            "en": "Ran all 17 code cells of the unchanged tutorial on AMD EPYC CPU. The two detection-loss implementations passed the notebook's elementwise comparisons with zero backend fallback attempts."
+          }
         },
         "cuda": {
           "status": "bounded_pass",

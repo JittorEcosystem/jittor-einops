@@ -7,7 +7,7 @@
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
 | [单测](testing.md) | 未验证 | 未验证 | 未验证 | 已验证 |
-| [einops 基础](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb) | 未验证 | 不适用 | 不适用 | 已验证 |
-| [深度学习的 einops 用法](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb) | 未验证 | 已验证 | 不适用 | 已验证 |
+| [einops 基础](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb) | 已验证 | 不适用 | 不适用 | 已验证 |
+| [深度学习的 einops 用法](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb) | 已验证 | 已验证 | 不适用 | 已验证 |
 | [einmix 层](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb) | 未验证 | 未验证 | 不适用 | 已验证 |
-| [打包与解包](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb) | 未验证 | 已验证 | 不适用 | 已验证 |
+| [打包与解包](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb) | 已验证 | 已验证 | 不适用 | 已验证 |
