@@ -68,7 +68,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 锁定框架上运行了原版 notebook 的 8 个单元。补测时 CPU torch.randn 输入未获得叶子梯度。在 Jittor 8d077bf3 上，修正暂存副本的两处 TokenMixer 关键字后，8 个层的前向和输入梯度均通过，后端回退 0 次。 |
-| NVIDIA / CUDA | 未验证 | 原版教程的 TokenMixer 用 hid 作为轴名，却传入 hidden，锁定 Jittor 和原生 PyTorch 均报相同的 EinopsError。诊断复跑仅修正运行时的两处关键字。单张 RTX 4090 上的 8 个教程层以相同输入、参数和 IEEE FP32 执行，54 个输出、输入梯度及参数梯度数组的最大绝对差为 5.96e-8，后端回退 0 次。作业 195763。 [验证记录](https://github.com/JittorEcosystem/jittor-einops/pull/17#issuecomment-7046539772) |
+| NVIDIA / CUDA | 阻塞 | 原版教程的 TokenMixer 用 hid 作为轴名，却传入 hidden，锁定 Jittor 和原生 PyTorch 均报相同的 EinopsError。诊断复跑仅修正运行时的两处关键字。单张 RTX 4090 上的 8 个教程层以相同输入、参数和 IEEE FP32 执行，54 个输出、输入梯度及参数梯度数组的最大绝对差为 5.96e-8，后端回退 0 次。作业 195763。 [验证记录](https://github.com/JittorEcosystem/jittor-einops/pull/17#issuecomment-7046539772) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3 |
 

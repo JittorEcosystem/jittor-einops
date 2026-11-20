@@ -9,5 +9,5 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Unit tests](testing.md) | Unverified | Unverified | Unverified | Verified |
 | [einops basics](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb) | Verified | Not applicable | Not applicable | Verified |
 | [einops for deep learning](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb) | Verified | Verified | Not applicable | Verified |
-| [the einmix layer](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb) | Unverified | Unverified | Not applicable | Verified |
+| [the einmix layer](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb) | Unverified | Blocked | Not applicable | Verified |
 | [pack and unpack](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb) | Verified | Verified | Not applicable | Verified |
