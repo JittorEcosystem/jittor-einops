@@ -2,12 +2,18 @@
 
 [中文](support.md) · [English](support.en.md)
 
-单测优先；其余按常用核心任务排序。状态只有在绑定当前 pin 的真实执行记录之后才会升级。
+先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。
 
-| 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+当前集成固定使用 [einops v0.8.2](https://github.com/arogozhnikov/einops/tree/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d) 和 [Jittor 2.0.2](https://github.com/uyzhang/jittor/tree/f0e8625527aa39b62280ba936ada1c791ac2158d)。
+
+[验证记录](validation.md) · [验收与复现方法](testing.md)
+
+| 项目 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [单测](testing.md) | 未验证 | 未验证 | 未验证 | 已验证 |
-| [einops 基础](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb) | 未验证 | 已验证 | 不适用 | 已验证 |
-| [深度学习的 einops 用法](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb) | 未验证 | 已验证 | 不适用 | 已验证 |
-| [einmix 层](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb) | 未验证 | 已验证 | 不适用 | 已验证 |
-| [打包与解包](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb) | 未验证 | 已验证 | 不适用 | 已验证 |
+| [上游单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [通过](validation.md#unit-tests)<br>21 个选定测试节点 |
+| [einops 基础](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb) | [未验证](validation.md#1-einops-basics) | [通过](validation.md#1-einops-basics)<br>选定测试记录 | [不适用](validation.md#1-einops-basics) | [通过](validation.md#1-einops-basics)<br>官方示例记录 |
+| [深度学习的 einops 用法](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb) | [未验证](validation.md#2-einops-for-deep-learning) | [通过](validation.md#2-einops-for-deep-learning)<br>选定测试记录 | [不适用](validation.md#2-einops-for-deep-learning) | [通过](validation.md#2-einops-for-deep-learning)<br>官方示例记录 |
+| [einmix 层](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb) | [未验证](validation.md#3-einmix-layer) | [通过](validation.md#3-einmix-layer)<br>选定测试记录 | [不适用](validation.md#3-einmix-layer) | [通过](validation.md#3-einmix-layer)<br>官方示例记录 |
+| [打包与解包](https://github.com/arogozhnikov/einops/blob/1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb) | [未验证](validation.md#4-pack-and-unpack) | [通过](validation.md#4-pack-and-unpack)<br>选定测试记录 | [不适用](validation.md#4-pack-and-unpack) | [通过](validation.md#4-pack-and-unpack)<br>官方示例记录 |
+
+通过指记录中的选定范围已通过。部分验证表示只覆盖了部分范围。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。
