@@ -3,28 +3,27 @@
 [English](README.en.md) · [使用文档](docs/index.md)
 
 为固定版本的 **einops** 提供 **Jittor + jittor-compat** 集成。安装并启用 Jittor 前端后，
-在已注明的支持范围内继续使用官方 API；本仓维护集成边界与证据，不修改上游代码。
+可在声明的范围内使用官方 API。本仓维护版本约束和验证记录，上游代码保持原样。
 
 ## 版本与状态
 
 | 组件 | 配套版本 |
 |---|---|
-| einops | 0.8.2 |
+| einops 运行包 | 0.8.2 |
 | 测试与教程源码 | `1f2268c5` (0.9.0) |
 | Jittor core | 2.0.0 / `5683a577147d` |
 | jittor-compat | 2.0.0 / `5683a577147d` |
-| 本 adapter | 2.0.0.dev1 （开发版） |
+| 本适配器 | 2.0.0.dev1（开发版） |
 
-[支持表](docs/support.md)覆盖四本官方教程和两个选定测试套件。
-[验证记录](docs/validation.md)列出实际执行设备、尚未支持的 `torch.compile(fullgraph=True)`
-和 TokenMixer 轴名问题。Ascend 仅保留历史验证。15 项主机测试检查集成契约。
+[支持表](docs/support.md)列出四本官方教程和上游单测。在当前固定的 Jittor master 提交上，
+CPU 和 CUDA 的上游单测均为**部分验证**。Ascend 只有历史记录，ROCm 不在范围内。
+[验证记录](docs/validation.md)说明了 `torch.compile(fullgraph=True)` 限制和 TokenMixer 轴名问题。
 
 ## 开始使用
 
-1. 按[安装与使用](docs/quickstart.md)建立独立 Jittor 环境并启用 compat。
-2. 在上游固定提交 `1f2268c5` 的 checkout 里运行官方示例；任务清单与链接见
-   [功能与芯片支持](docs/support.md)。
-3. 确认功能边界后，按[测速指南](docs/benchmarks.md)测量本库的常用任务。
+1. 按[安装与使用](docs/quickstart.md)建立独立环境，启用 Jittor 的 Torch 前端，运行最小示例。
+2. 按[上游指南](docs/upstream-guide.md)检出教程源码。上表中的运行包和教程源码版本不同。
+3. 对照[测试与验收](docs/testing.md)复测，或查看[性能与数值验证](docs/benchmarks.md)。
 
 ## 文档
 
@@ -33,23 +32,22 @@
 | 安装并尝试运行 | [安装与使用](docs/quickstart.md) |
 | 查询某功能、某芯片是否支持 | [功能与芯片支持](docs/support.md) |
 | 查看选定配置与执行证据 | [验证记录](docs/validation.md) |
-| 运行测试、查看当前验收 | [测试与验证](docs/testing.md) |
-| 比较延迟与吞吐 | [测速](docs/benchmarks.md) |
-| 升级适配或创建其他库的 adapter | [开发与维护](docs/development.md) |
+| 运行测试、查看当前验收 | [测试与验收](docs/testing.md) |
+| 比较延迟与估算吞吐 | [性能与数值验证](docs/benchmarks.md) |
+| 升级适配或为其他库创建适配器 | [开发与维护](docs/development.md) |
 
 ## 仓库结构
 
 ```text
-jittor_einops/    einops 专属适配代码与 pin
-upstream/             固定版本的官方来源、示例清单、官方测试快照与选择
-tests/                adapter 自身测试
+jittor_einops/        版本约束和运行环境检查
+upstream/             源码锁、示例清单与官方测试快照
+tests/                适配器自身测试
 examples/             本仓最小接入示例（任务指向上游官方示例）
 support/              支持声明、任务表与当前证据
 tools/                测试、支持页生成、打包检查
 docs/                 面向使用者与维护者的文档
 ```
 
-任务指向上游官方示例，本仓不复制示例代码；集成代码与测试留在本仓。
-每个下游项目独立维护一个仓库；通用计算能力修回 Jittor，Torch 公共语义修回 compat。
+官方示例在上游检出目录中运行。通用计算问题和 Torch 公共语义问题的提交方式见[开发与维护](docs/development.md)。
 
 [许可证](LICENSE.txt) · [官方 einops](https://github.com/arogozhnikov/einops)
