@@ -38,7 +38,7 @@ LABELS = {
         "blocked": "阻塞",
         "not_applicable": "不适用",
         "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。",
-        "baseline": "运行包为 %s %s，官方测试和教程来自[源码 %s](%s/tree/%s)。框架为 [Jittor %s](%s/tree/%s)（`%s`）。",
+        "baseline": "运行包为 %s %s，官方测试和教程来自[源码 %s](%s/tree/%s)。当前固定版本为 [Jittor %s](%s/tree/%s)（`%s`）。沿用的通过记录标明了实测提交。",
         "legend": "通过指记录中的选定范围已通过。部分验证表示只覆盖了部分范围。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
         "testing": "验收与复现方法",
         "selected_nodes": "%d 个选定测试节点",
@@ -52,7 +52,7 @@ LABELS = {
         "entry": "入口",
         "evidence": "运行记录见 [support/results.json](../support/results.json) 中的 `%s`。",
         "suites": "官方套件",
-        "suite_line": "- `%s`：采集 %d、通过 %d、失败 %d、跳过 %d，%s × %d，Jittor `%s`",
+        "suite_line": "- `%s`：采集 %d、通过 %d、失败 %d、跳过 %d，%s，Jittor `%s`",
         "broad": "完整上游测试",
         "suite_fail": "  失败节点：%s",
         "no_suite": "尚无官方套件记录",
@@ -69,13 +69,13 @@ LABELS = {
         "result": "Result",
         "scope": "Scope and limitations",
         "unverified": "Unverified",
-        "bounded_pass": "Passed",
+        "bounded_pass": "Pass",
         "partial": "Partially verified",
         "blocked": "Blocked",
         "not_applicable": "Not applicable",
         "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details.",
-        "baseline": "The runtime uses %s %s. The official tests and tutorials come from [source %s](%s/tree/%s). The framework is [Jittor %s](%s/tree/%s) (`%s`).",
-        "legend": "Passed applies to the recorded scope. Partially verified indicates incomplete coverage. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
+        "baseline": "The runtime uses %s %s. The official tests and tutorials come from [source %s](%s/tree/%s). The current pin is [Jittor %s](%s/tree/%s) (`%s`). Carried-forward passes show the tested commit.",
+        "legend": "Pass applies to the recorded scope. Partially verified indicates incomplete coverage. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
         "testing": "Acceptance and reproduction",
         "selected_nodes": "%d selected test nodes",
         "example_run": "Official example run",
@@ -88,7 +88,7 @@ LABELS = {
         "entry": "Entry",
         "evidence": "See `%s` in [support/results.json](../support/results.json).",
         "suites": "Official suites",
-        "suite_line": "- `%s`: %d collected, %d passed, %d failed, %d skipped on %s × %d, Jittor `%s`",
+        "suite_line": "- `%s`: %d collected, %d passed, %d failed, %d skipped on %s, Jittor `%s`",
         "broad": "Full upstream suite",
         "suite_fail": "  failing nodes: %s",
         "no_suite": "No official suite recorded yet",
@@ -111,7 +111,13 @@ def digest(path):
 
 
 def suite_records(results, device):
-    return [record for record in results.get("suites", {}).values() if record.get("device") == device]
+    records = [record for record in results.get("suites", {}).values() if record.get("device") == device]
+    # Never combine historical nodes with a new run or mask a new failure.
+    history = results.get("historical_ascend")
+    if device == "ascend" and history and not records and device not in results.get("broader_tests", {}):
+        return [dict(history["smoke"], hardware=history["hardware"], device_count=history["device_count"],
+                     framework_commit=history["framework_commit"])]
+    return records
 
 
 def suite_ok(record):
@@ -122,12 +128,26 @@ def suite_ok(record):
 
 def suite_status(results, device):
     records = suite_records(results, device)
-    if not records:
-        return "unverified"
     full = results.get("broader_tests", {}).get(device)
     if full and (full.get("failed") or full.get("errors")):
         return "partial"
+    if not records:
+        return "unverified"
     return "bounded_pass" if all(suite_ok(record) for record in records) else "partial"
+
+
+def check_ascend_history(history, lock):
+    """Only the reviewed archive can supply passes from an earlier framework."""
+    if (history.get("framework_commit") != "f0e8625527aa39b62280ba936ada1c791ac2158d"
+            or history.get("upstream_commit") != lock["commit"]
+            or history.get("device") != "ascend" or history.get("hardware") != "Ascend 910B3"
+            or not history.get("source") or history.get("device_count", 0) is not None):
+        raise ValueError("invalid historical Ascend provenance")
+    smoke = history.get("smoke", {})
+    if (smoke.get("suite") != "smoke" or smoke.get("suites") != {"smoke": lock["test_suites"]["smoke"]}
+            or not suite_ok(smoke) or smoke.get("collected") != smoke.get("passed")
+            or smoke.get("passed") != len(set(smoke["nodes"]))):
+        raise ValueError("invalid historical Ascend smoke result")
 
 
 def check(scope, tasks, results, lock, compat, suites):
@@ -186,6 +206,9 @@ def check(scope, tasks, results, lock, compat, suites):
                 raise ValueError("missing or invalid placement evidence: " + run_id)
         if not record.get("hardware"):
             raise ValueError("suite record has no hardware identity: " + run_id)
+    history = results.get("historical_ascend", {})
+    if history:
+        check_ascend_history(history, lock)
     by_id = {}
     for case in scope["cases"] + scope.get("upstream_features", []):
         if case["id"] in by_id:
@@ -202,6 +225,13 @@ def check(scope, tasks, results, lock, compat, suites):
                 run_id = claim.get("run_id")
                 record = (results.get("official_runs", {}).get(run_id)
                           or results.get("example_runs", {}).get(run_id))
+                if claim.get("historical"):
+                    archived = history.get("examples", {}).get(run_id)
+                    if (record or not archived or device != "ascend" or claim.get("hardware") != history["hardware"]
+                            or run_id != "example:" + case["id"] + ":ascend"
+                            or archived.get("kind") != "example" or archived.get("cells_executed", 0) < 1):
+                        raise ValueError("missing or conflicting historical Ascend evidence: " + case["id"])
+                    record = dict(archived, device=history["device"])
                 if not record or record.get("device") != device:
                     raise ValueError("missing or mismatched evidence: " + case["id"] + "/" + device)
                 if record.get("kind") == "example" and record.get("upstream_path") != case["example"]:
@@ -278,8 +308,9 @@ def record_example(path, case_id, device, hardware, scope, results, lock, compat
         raise ValueError("example evidence belongs to another upstream path")
     run_id = "example:" + case_id + ":" + device
     results.setdefault("example_runs", {})[run_id] = data
-    if case["backends"][device]["status"] not in ("unverified", "partial"):
-        raise ValueError("cannot upgrade a claim with status " + case["backends"][device]["status"])
+    previous = case["backends"][device]
+    if previous["status"] not in ("unverified", "partial") and not previous.get("historical"):
+        raise ValueError("cannot upgrade a claim with status " + previous["status"])
     case["backends"][device] = {"status": "bounded_pass", "run_id": run_id, "hardware": measured,
                                 "scope": data.get("scope") or "official example executed"}
     return True
@@ -334,9 +365,12 @@ def support_page(scope, tasks, results, lock, compat, suites, language):
     for device in DEVICES:
         state = words[suite_status(results, device)]
         cell = "[%s](%s#unit-tests)" % (state, validation)
-        nodes = {node for record in suite_records(results, device) for node in record.get("nodes", [])}
+        records = suite_records(results, device)
+        nodes = {node for record in records for node in record.get("nodes", [])}
         if nodes:
             cell += "<br>" + words["selected_nodes"] % len(nodes)
+            if records[0]["framework_commit"] != compat["framework_source"]["commit"]:
+                cell += "<br>Jittor `%s`" % records[0]["framework_commit"][:12]
         cells.append(cell)
     lines.append("| [%s](%s) | %s |" % (words["unit"], testing, " | ".join(cells)))
 
@@ -348,7 +382,9 @@ def support_page(scope, tasks, results, lock, compat, suites, language):
             claim = case["backends"][device]
             cell = "[%s](%s#%s)" % (words[claim["status"]], validation, case["id"])
             run_id = claim.get("run_id")
-            if run_id in results.get("example_runs", {}):
+            if claim.get("historical"):
+                cell += "<br>Jittor `%s`" % results["historical_ascend"]["framework_commit"][:12]
+            elif run_id in results.get("example_runs", {}):
                 cell += "<br>" + words["example_run"]
             elif run_id in results.get("official_runs", {}):
                 cell += "<br>" + words["official_run"]
@@ -381,10 +417,12 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
         lines += ["", "**" + words["suites"] + " / " + device_label(device) + "**", ""]
         for record in records:
             name = words["broad"] if record.get("suite") == "full" else record["suite"]
+            hardware = record["hardware"]
+            if record["device_count"] is not None:
+                hardware += " × %d" % record["device_count"]
             lines.append(words["suite_line"] % (name, record.get("collected", 0),
                                                 record.get("passed", 0), record.get("failed", 0),
-                                                record.get("skipped", 0),
-                                                record["hardware"], record["device_count"],
+                                                record.get("skipped", 0), hardware,
                                                 record["framework_commit"][:12]))
             if record.get("runtime_patch"):
                 lines.append(words["runtime_patch"] % record["runtime_patch"])
@@ -416,6 +454,10 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
             scope_text = claim.get("scope")
             if isinstance(scope_text, dict):
                 scope_text = scope_text[language]
+            if claim.get("historical"):
+                history = results["historical_ascend"]
+                scope_text = "%s · Jittor `%s` · %s" % (
+                    history["hardware"], history["framework_commit"][:12], scope_text)
             uncovered = scope_text or (words["all_unverified"] if claim["status"] == "unverified"
                                        else words["no_config"])
             lines.append("| %s | %s | %s |" % (device_label(device), state, uncovered))

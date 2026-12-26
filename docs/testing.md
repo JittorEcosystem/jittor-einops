@@ -4,7 +4,7 @@
 
 ## 主机检查
 
-在仓库根目录执行。当前[主机记录](../support/results.json)为 15 项通过、0 项跳过。设备结论来自单独的[验证记录](validation.md#unit-tests)。
+在仓库根目录执行。当前[主机记录](../support/results.json)为 20 项通过、0 项跳过。设备结论来自单独的[验证记录](validation.md#unit-tests)。
 
 ```bash
 python -m pip install pytest==7.4.4 build setuptools wheel
@@ -15,7 +15,7 @@ python -m build
 python tools/check_package.py
 ```
 
-`run_host_tests.py` 运行整个 `tests/`。可用 `python -m pytest -q tests/test_evidence.py` 单独检查过期提交、设备不符、回退、缺失输出和套件通过条件。打包检查独立执行，默认读取 `dist/` 下的 wheel 和源码包。
+`run_host_tests.py` 运行整个 `tests/`。可用 `python -m pytest -q tests/test_evidence.py` 单独检查历史记录的出处、过期提交、设备不符、回退、缺失输出和套件通过条件。打包检查独立执行，默认读取 `dist/` 下的 wheel 和源码包。
 
 ## CPU 与 CUDA 复测
 
@@ -48,7 +48,11 @@ env -u PYTHONPATH python tools/run_upstream_tests.py --suite einsum --device "$J
 
 [设备检查插件](../tools/device_checks.py)设置默认设备，将来自 NumPy 的 Torch 输入放到目标设备并保留叶子梯度，核对导出设备，禁止后端回退。CUDA 下还会关闭 TF32。检查审计文件中的 `einops` 和 `device`，确认 `inputs`、`outputs` 均非零且 `fallback_attempts` 为零。纯 NumPy 和解析测试不计入设备覆盖。
 
-## 当前验收
+## Ascend 验证范围
+
+[Ascend 910B3 的记录](validation.md#unit-tests)来自 Jittor `f0e8625527aa`。`smoke` 通过 21/21，四本官方教程均由 nbclient 执行完毕。第 1 本只用 NumPy，第 3 本只定义层。记录未包含下述 CPU 和 CUDA 复测中的设备审计和额外梯度对照。
+
+## CPU 与 CUDA 当前验收
 
 [CPU 与 CUDA 的记录](validation.md#unit-tests)在每个设备上均为下表所列结果。
 
@@ -64,4 +68,4 @@ env -u PYTHONPATH python tools/run_upstream_tests.py --suite einsum --device "$J
 
 用 `python -m pip install nbclient ipykernel Pillow` 安装依赖，按[上游指南](upstream-guide.md)逐本执行。第 1 本只用 NumPy。CUDA 复测时，仅在内存中将第 2 本的 `torch.from_numpy(x)` 和第 4 本的 `model_output` 移至 CUDA。核对输入梯度和为 320、两种实现的 7 对输出一致，并检查梯度和输出的设备。
 
-第 3 本只定义层。另行实例化第二个 TokenMixer 时，`hidden` 与轴名 `hid` 不符，在 Jittor 和原生 PyTorch 上均报错。仅在内存中改正两处关键字后的[输出与梯度对照](validation.md#3-einmix-layer)单独记录，原教程仍为部分验证。
+第 3 本只定义层。另行实例化第二个 TokenMixer 时，`hidden` 与轴名 `hid` 不符，在 Jittor 和原生 PyTorch 上均报错。仅在内存中改正两处关键字后的[输出与梯度对照](validation.md#3-einmix-layer)单独记录，原教程在 CPU 和 CUDA 上仍为部分验证。

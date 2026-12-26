@@ -46,11 +46,14 @@
           }
         },
         "ascend": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:1-einops-basics:ascend",
+          "hardware": "Ascend 910B3",
           "scope": {
-            "zh": "仅有旧版 `f0e8625527aa` 的记录，当前版本未复测。",
-            "en": "Only the previous build `f0e8625527aa` was tested."
-          }
+            "zh": "nbclient 执行完全部 52 个单元。仅使用 NumPy，不涉及 NPU 算子。",
+            "en": "nbclient ran all 52 cells. The notebook uses NumPy only and covers no NPU operations."
+          },
+          "historical": true
         }
       }
     },
@@ -89,11 +92,14 @@
           }
         },
         "ascend": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:2-einops-for-deep-learning:ascend",
+          "hardware": "Ascend 910B3",
           "scope": {
-            "zh": "仅有旧版 `f0e8625527aa` 的记录，当前版本未复测。",
-            "en": "Only the previous build `f0e8625527aa` was tested."
-          }
+            "zh": "nbclient 执行完全部 32 个单元。",
+            "en": "nbclient ran all 32 cells."
+          },
+          "historical": true
         }
       }
     },
@@ -132,11 +138,14 @@
           }
         },
         "ascend": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:3-einmix-layer:ascend",
+          "hardware": "Ascend 910B3",
           "scope": {
-            "zh": "仅有旧版 `f0e8625527aa` 的记录，当前版本未复测。",
-            "en": "Only the previous build `f0e8625527aa` was tested."
-          }
+            "zh": "nbclient 执行完全部 8 个单元。仅覆盖层定义，未另行调用 TokenMixer 或验证梯度。",
+            "en": "nbclient ran all 8 cells. Only layer definitions ran. The run did not separately invoke TokenMixer or check gradients."
+          },
+          "historical": true
         }
       }
     },
@@ -175,11 +184,14 @@
           }
         },
         "ascend": {
-          "status": "unverified",
+          "status": "bounded_pass",
+          "run_id": "example:4-pack-and-unpack:ascend",
+          "hardware": "Ascend 910B3",
           "scope": {
-            "zh": "仅有旧版 `f0e8625527aa` 的记录，当前版本未复测。",
-            "en": "Only the previous build `f0e8625527aa` was tested."
-          }
+            "zh": "nbclient 执行完全部 17 个单元。",
+            "en": "nbclient ran all 17 cells."
+          },
+          "historical": true
         }
       }
     }

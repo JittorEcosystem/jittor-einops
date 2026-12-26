@@ -14,10 +14,11 @@
 
 ## 复测与证据
 
-- 按[测试与验收](testing.md)在固定版本上实跑。更换提交时，将旧记录移出当前结果并保留历史出处，撤回缺少新证据的声明。Ascend 的旧记录可参考 `historical_ascend`。
+- 按[测试与验收](testing.md)在固定版本上实跑。升级框架后若上游提交和验证范围不变，缺少复测本身不撤销已有的通过结论。保留实测提交、硬件和原始出处，明确区分历史记录和当前版本的结果。
+- Ascend 的历史套件和教程保存在 `historical_ascend`。教程用 `historical: true` 和 `run_id` 关联。新套件记录优先，教程复测后去掉历史标记并按实测结果更新状态与说明，不能用旧记录掩盖失败。
 - 审查 `tools/run_upstream_tests.py` 的 JSON、JUnit 和 [device_checks.py](../tools/device_checks.py) 的设备审计。核实两个提交、硬件型号、设备数量、输入输出、回退次数、失败节点和跳过原因。原始文件留在仓库外，提交前去除本地路径、设备编号和其他机器信息。
 - 将审查后的选定套件用 `python tools/support_matrix.py --record-suite "$STATE/cpu-smoke.json" --device cpu` 导入。完整套件和最小示例分别记录在 [results.json](../support/results.json) 的 `broader_tests` 与 `minimal`，两者不走套件导入命令。
-- 对于状态为 `unverified` 或 `partial`、已完整通过选定范围的教程，可用 `python tools/support_matrix.py --record-example FILE --case ID --device DEVICE` 导入。该操作会将状态提升为 `bounded_pass`。只有部分覆盖时，保留 `partial`，在 `example_runs` 中记录实测结果，并在 `scope.json` 中用 `run_id` 关联，写明中英文限制。教程定义单元执行成功本身不能证明反向传播通过。
+- 对于状态为 `unverified`、`partial` 或沿用历史通过记录的教程，若复测完整通过选定范围，可用 `python tools/support_matrix.py --record-example FILE --case ID --device DEVICE` 导入。该操作会将状态提升为 `bounded_pass`。只有部分覆盖时，保留 `partial`，在 `example_runs` 中记录实测结果，并在 `scope.json` 中用 `run_id` 关联，写明中英文限制。教程定义单元执行成功本身不能证明反向传播通过。
 
 ## 生成页面并提交 PR
 

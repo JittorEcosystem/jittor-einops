@@ -16,7 +16,9 @@
 | 本适配器 | 2.0.0.dev1（开发版） |
 
 [支持表](docs/support.md)列出四本官方教程和上游单测。在当前固定的 Jittor master 提交上，
-CPU 和 CUDA 的上游单测均为**部分验证**。Ascend 只有历史记录，ROCm 不在范围内。
+CPU 和 CUDA 的上游单测均为**部分验证**。ROCm 不在范围内。
+Ascend 910B3 的 21 个 `smoke` 节点和四本官方教程在 Jittor `f0e8625527aa` 上均**通过**。
+当前集群没有 Ascend 910B，尚未在 `5683a577147d` 上复测。
 [验证记录](docs/validation.md)说明了 `torch.compile(fullgraph=True)` 限制和 TokenMixer 轴名问题。
 
 ## 开始使用
@@ -43,7 +45,7 @@ jittor_einops/        版本约束和运行环境检查
 upstream/             源码锁、示例清单与官方测试快照
 tests/                适配器自身测试
 examples/             本仓最小接入示例（任务指向上游官方示例）
-support/              支持声明、任务表与当前证据
+support/              支持声明、任务表与验证记录
 tools/                测试、支持页生成、打包检查
 docs/                 面向使用者与维护者的文档
 ```
