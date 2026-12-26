@@ -1,14 +1,18 @@
 # Quickstart
 
-1. Install Jittor `2.0.2` (`f0e8625527aa39b62280ba936ada1c791ac2158d`) and enable `jittor.compat` (`JITTOR_TORCH_SHIM=1`);
-2. Check out upstream `https://github.com/arogozhnikov/einops` at the pinned commit `1f2268c55a25e1d422680a2f22a4c71f4faa7f3d`;
-3. Confirm the integration with `python examples/minimal.py`, then run the official
-   examples inside that checkout as their own documentation says (task list and entry
-   points on the [support page](support.en.md));
-4. Run the [upstream tests](upstream-guide.en.md) once and record the environment,
-   device count and result on the [validation page](validation.en.md).
+Install from the repository root in a separate Python 3.11 environment. Keep native PyTorch in its own environment. Installation pins einops 0.8.2 and matching Jittor and jittor-compat revisions.
 
-Why this repository exists: Pure Python and dependency-free yet nearly everywhere: the cheapest compat canary for rearrange/reduce/repeat shape and stride semantics.
+```bash
+python -m pip install .
+export JITTOR_TORCH_SHIM=1
+JITTOR_DEVICE=cpu python examples/minimal.py
+```
 
-This checkout has not been validated on a device; commands follow the upstream
-documentation.
+On an allocated CUDA device, install the CUDA 12.8 dependencies and rerun the example.
+
+```bash
+python -m pip install 'jittor[cu128] @ https://codeload.github.com/Jittor/jittor/tar.gz/5683a577147dfe23ddb0fe9a6a414d165d97fb59'
+JITTOR_DEVICE=cuda python examples/minimal.py
+```
+
+The example checks shapes and placement for rearrangement, mean reduction and repetition. The sums are 7140, 357 and 14280. Review the [validation scope](validation.en.md) before running the [official tutorials](upstream-guide.en.md).

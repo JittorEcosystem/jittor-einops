@@ -36,7 +36,8 @@ def main(argv):
         print("no artifacts under %s" % directory, file=sys.stderr)
         return 1
     lock_bytes = (ROOT / "compatibility.json").read_bytes()
-    source = json.loads(lock_bytes)["framework_source"]
+    config = json.loads(lock_bytes)
+    source = config["framework_source"]
     repository = source.get("upstream_repository", source["repository"])
     repository = repository.removeprefix("https://github.com/").rstrip("/")
     archive_url = f"https://codeload.github.com/{repository}/tar.gz/{source['commit']}"
@@ -47,6 +48,10 @@ def main(argv):
         if requirements is not None:
             if packaged_lock != lock_bytes:
                 print(f"{artifact.name}: missing or mismatched packaged compatibility.json", file=sys.stderr)
+                failed = True
+            version = config["upstream"]["version"].removeprefix("v")
+            if f"einops=={version}" not in requirements:
+                print(f"{artifact.name}: expected einops=={version}", file=sys.stderr)
                 failed = True
             framework = sorted(
                 requirement for requirement in requirements

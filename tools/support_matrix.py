@@ -38,24 +38,25 @@ LABELS = {
         "blocked": "阻塞",
         "not_applicable": "不适用",
         "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。",
-        "baseline": "当前集成固定使用 [%s %s](%s/tree/%s) 和 [Jittor %s](%s/tree/%s)。",
+        "baseline": "运行包为 %s %s，官方测试和教程来自[源码 %s](%s/tree/%s)。框架为 [Jittor %s](%s/tree/%s)（`%s`）。",
         "legend": "通过指记录中的选定范围已通过。部分验证表示只覆盖了部分范围。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
         "testing": "验收与复现方法",
         "selected_nodes": "%d 个选定测试节点",
         "example_run": "官方示例记录",
         "official_run": "选定测试记录",
         "val_intro": "章节顺序与支持表一致。每节列出设备状态、验证范围、运行证据和阻塞原因。",
-        "host": "已记录 host：%d 项通过、%d 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游快照与打包契约，不是设备验收。",
+        "host": "主机测试通过 %d 项，跳过 %d 项（`python tools/run_host_tests.py`），覆盖版本、任务、上游快照和验证记录。",
         "all_unverified": "全部配置未验证",
         "no_config": "尚未登记配置",
         "example": "上游示例",
         "entry": "入口",
-        "evidence": "运行记录见 [support/results.json](../support/results.json) 中的 `%s`（`python tools/run_upstream_tests.py` 生成）。",
+        "evidence": "运行记录见 [support/results.json](../support/results.json) 中的 `%s`。",
         "suites": "官方套件",
-        "suite_line": "- `%s`：采集 %d、通过 %d、失败 %d、跳过 %d；硬件 %s；commit `%s`",
+        "suite_line": "- `%s`：采集 %d、通过 %d、失败 %d、跳过 %d，%s × %d，Jittor `%s`",
+        "broad": "完整上游测试",
         "suite_fail": "  失败节点：%s",
         "no_suite": "尚无官方套件记录",
-        "runtime_patch": "  运行时：`%s`（固定的 2.0.2 构建加上所列提交的兼容修复）",
+        "runtime_patch": "  运行时补丁 `%s`",
         "na_line": "  不适用：%s — %s",
         "platform_skip_line": "  已显式运行平台 skip：%s（官方断言原样执行）",
     },
@@ -73,24 +74,25 @@ LABELS = {
         "blocked": "Blocked",
         "not_applicable": "Not applicable",
         "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details.",
-        "baseline": "This integration pins [%s %s](%s/tree/%s) and [Jittor %s](%s/tree/%s).",
+        "baseline": "The runtime uses %s %s. The official tests and tutorials come from [source %s](%s/tree/%s). The framework is [Jittor %s](%s/tree/%s) (`%s`).",
         "legend": "Passed applies to the recorded scope. Partially verified indicates incomplete coverage. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
         "testing": "Acceptance and reproduction",
         "selected_nodes": "%d selected test nodes",
         "example_run": "Official example run",
         "official_run": "Selected test run",
         "val_intro": "Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.",
-        "host": "Recorded host: %d passed, %d skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.",
+        "host": "Host tests recorded %d passes and %d skips (`python tools/run_host_tests.py`). They cover pins, tasks, the upstream snapshot and evidence records.",
         "all_unverified": "All configurations unverified",
         "no_config": "No configuration registered",
         "example": "Upstream example",
         "entry": "Entry",
-        "evidence": "See `%s` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).",
+        "evidence": "See `%s` in [support/results.json](../support/results.json).",
         "suites": "Official suites",
-        "suite_line": "- `%s`: %d collected, %d passed, %d failed, %d skipped; hardware %s; commit `%s`",
+        "suite_line": "- `%s`: %d collected, %d passed, %d failed, %d skipped on %s × %d, Jittor `%s`",
+        "broad": "Full upstream suite",
         "suite_fail": "  failing nodes: %s",
         "no_suite": "No official suite recorded yet",
-        "runtime_patch": "  runtime: `%s` (the pinned 2.0.2 build plus the listed compatibility fixes)",
+        "runtime_patch": "  Runtime patch `%s`",
         "na_line": "  not applicable: %s - %s",
         "platform_skip_line": "  platform skip executed: %s (official assertions unchanged)",
     },
@@ -113,7 +115,8 @@ def suite_records(results, device):
 
 
 def suite_ok(record):
-    return (not record.get("failed") and not record.get("skipped") and record.get("nodes")
+    return (record.get("exit_code") == 0 and not record.get("errors")
+            and not record.get("failed") and not record.get("skipped") and record.get("nodes")
             and all(entry.get("reason") for entry in record.get("not_applicable", [])))
 
 
@@ -121,10 +124,17 @@ def suite_status(results, device):
     records = suite_records(results, device)
     if not records:
         return "unverified"
+    full = results.get("broader_tests", {}).get(device)
+    if full and (full.get("failed") or full.get("errors")):
+        return "partial"
     return "bounded_pass" if all(suite_ok(record) for record in records) else "partial"
 
 
 def check(scope, tasks, results, lock, compat, suites):
+    if lock["framework_source"] != compat["framework_source"]:
+        raise ValueError("inconsistent framework pin")
+    if lock["test_suites"] != suites["suites"]:
+        raise ValueError("suite selections differ from the lock")
     if compat["upstream"]["commit"] != lock["commit"]:
         raise ValueError("compatibility.json and upstream/lock.json disagree on the commit")
     if compat["upstream"]["version"] != lock["version"]:
@@ -149,11 +159,31 @@ def check(scope, tasks, results, lock, compat, suites):
         for rel in paths:
             if not (snapshot / rel.split("::", 1)[0]).is_file():
                 raise ValueError("suite " + name + " names a file outside the snapshot: " + rel)
+    for group in ("suites", "broader_tests", "example_runs", "official_runs", "minimal"):
+        for run_id, record in results.get(group, {}).items():
+            if record.get("framework_commit") != compat["framework_source"]["commit"]:
+                raise ValueError("different framework commit: " + run_id)
+            if record.get("upstream_commit") != lock["commit"]:
+                raise ValueError("different upstream commit: " + run_id)
+            if group in ("example_runs", "minimal") and record.get("device") in ("cpu", "cuda"):
+                if record.get("fallback_attempts") != 0:
+                    raise ValueError("missing or nonzero fallback count: " + run_id)
+            if record.get("device_count", 0) < 1:
+                raise ValueError("missing device count: " + run_id)
     for run_id, record in results.get("suites", {}).items():
+        name = record.get("suite")
+        if name not in lock["test_suites"] or record.get("suites") != {name: lock["test_suites"][name]}:
+            raise ValueError("different suite selection: " + run_id)
+    for run_id, record in {**results.get("suites", {}), **results.get("broader_tests", {})}.items():
         if record.get("device") not in DEVICES:
             raise ValueError("suite record has an invalid device: " + run_id)
-        if record.get("upstream_commit") != lock["commit"]:
-            raise ValueError("suite record used a different upstream commit: " + run_id)
+        if record.get("device") in ("cpu", "cuda"):
+            audit = record.get("placement", {})
+            version = lock["source_version"] if record["suite"] == "full" else lock["version"].removeprefix("v")
+            if (audit.get("device") != record["device"] or audit.get("einops") != version
+                    or audit.get("fallback_attempts") != 0
+                    or not audit.get("inputs") or not audit.get("outputs")):
+                raise ValueError("missing or invalid placement evidence: " + run_id)
         if not record.get("hardware"):
             raise ValueError("suite record has no hardware identity: " + run_id)
     by_id = {}
@@ -168,12 +198,17 @@ def check(scope, tasks, results, lock, compat, suites):
                 raise ValueError("invalid status in " + case["id"] + "/" + device)
             if claim["status"] in ("bounded_pass", "partial", "blocked") and not claim.get("scope"):
                 raise ValueError("case " + case["id"] + "/" + device + " needs a recorded scope")
-            if claim["status"] == "bounded_pass":
+            if claim["status"] == "bounded_pass" or claim.get("run_id"):
                 run_id = claim.get("run_id")
                 record = (results.get("official_runs", {}).get(run_id)
                           or results.get("example_runs", {}).get(run_id))
-                if not record or record.get("exit_code") != 0:
-                    raise ValueError("bounded_pass needs a successful evidence record: " + case["id"] + "/" + device)
+                if not record or record.get("device") != device:
+                    raise ValueError("missing or mismatched evidence: " + case["id"] + "/" + device)
+                if record.get("kind") == "example" and record.get("upstream_path") != case["example"]:
+                    raise ValueError("example belongs to another case: " + run_id)
+                if claim["status"] == "bounded_pass" and (
+                        record.get("exit_code") != 0 or record.get("fallback_attempts", 0)):
+                    raise ValueError("bounded_pass needs a successful evidence record: " + run_id)
     if set(tasks) != {case.get("example") for case in by_id.values()}:
         raise ValueError("every case needs exactly one upstream example and vice versa")
     for path, title in tasks.items():
@@ -274,16 +309,21 @@ def ordered_cases(scope, tasks):
     return [by_example[path] for path in sorted(tasks, key=priority)]
 
 
+def baseline_text(lock, compat, language):
+    upstream = compat["upstream"]
+    framework = compat["framework_source"]
+    return LABELS[language]["baseline"] % (
+        upstream["package"], upstream["version"], lock["source_version"], upstream["repository"],
+        upstream["commit"], framework["version"], framework["repository"],
+        framework["commit"], framework["commit"][:12])
+
+
 def support_page(scope, tasks, results, lock, compat, suites, language):
     words = LABELS[language]
     suffix = "" if language == "zh" else ".en"
     validation = "validation" + suffix + ".md"
     testing = "testing" + suffix + ".md"
-    upstream = compat["upstream"]
-    framework = compat["framework_source"]
-    baseline = words["baseline"] % (upstream["package"], upstream["version"], upstream["repository"],
-                                     upstream["commit"], framework["version"], framework["repository"],
-                                     framework["commit"])
+    baseline = baseline_text(lock, compat, language)
     lines = ["# " + words["support"], "", "[中文](support.md) · [English](support.en.md)", "",
              words["intro"], "", baseline, "",
              "[%s](%s) · [%s](%s)" % (words["validation"], validation, words["testing"], testing), "",
@@ -325,7 +365,7 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
     support = "support" + suffix + ".md"
     testing = "testing" + suffix + ".md"
     lines = ["# " + words["validation"], "", "[中文](validation.md) · [English](validation.en.md)", "",
-             words["val_intro"], "",
+             words["val_intro"], "", baseline_text(lock, compat, language), "",
              "[%s](%s) · [%s](%s)" % (words["support"], support, words["testing"], testing), "",
              '<a id="unit-tests"></a>', "", "## " + words["unit"], "",
              words["host"] % (host.get("passed", 0), host.get("skipped", 0)), "",
@@ -334,17 +374,18 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
         lines.append("| %s | %s |" % (device_label(device), words[suite_status(results, device)]))
     for device in DEVICES:
         records = suite_records(results, device)
+        if device in results.get("broader_tests", {}):
+            records.append(results["broader_tests"][device])
         if not records:
             continue
         lines += ["", "**" + words["suites"] + " / " + device_label(device) + "**", ""]
         for record in records:
-            if record.get("framework_commit") and record["framework_commit"] != compat["framework_source"]["commit"]:
-                raise ValueError("suite record used a different framework commit")
-            lines.append(words["suite_line"] % (record.get("suite"), record.get("collected", 0),
+            name = words["broad"] if record.get("suite") == "full" else record["suite"]
+            lines.append(words["suite_line"] % (name, record.get("collected", 0),
                                                 record.get("passed", 0), record.get("failed", 0),
                                                 record.get("skipped", 0),
-                                                "%s%s" % (record.get("hardware"), " (" + str(record["hardware_source"]) + ")" if record.get("hardware_source") else ""),
-                                                record.get("upstream_commit", "")[:12]))
+                                                record["hardware"], record["device_count"],
+                                                record["framework_commit"][:12]))
             if record.get("runtime_patch"):
                 lines.append(words["runtime_patch"] % record["runtime_patch"])
             if record.get("platform_skip_override"):
@@ -356,6 +397,8 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
                 lines.append(words["na_line"] % (entry.get("node"), reason))
             if record.get("failed") or record.get("errors"):
                 lines.append(words["suite_fail"] % (", ".join(record.get("failed_nodes", [])[:5]) or "-"))
+    for note in results.get("notes", []):
+        lines += ["", note[language]]
     for case in ordered_cases(scope, tasks):
         path = case["example"]
         title = tasks[path][language]
@@ -385,7 +428,9 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--update", action="store_true", help="regenerate both language pairs")
     parser.add_argument("--record-suite", type=pathlib.Path, help="import one completed suite run")
     parser.add_argument("--record", type=pathlib.Path, help="import one completed run for a case")
     parser.add_argument("--record-example", type=pathlib.Path, help="import one completed official example run")
@@ -408,12 +453,12 @@ def main(argv=None):
             parser.error("--record-example needs --case and --device")
         changed = record_example(args.record_example, args.case, args.device, args.hardware,
                                  scope, results, lock, compat) or changed
+    check(scope, tasks, results, lock, compat, suites)
     if changed:
         (ROOT / "support" / "scope.json").write_text(
             json.dumps(scope, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         (ROOT / "support" / "results.json").write_text(
             json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    check(scope, tasks, results, lock, compat, suites)
     pages = {}
     for language in ("zh", "en"):
         suffix = "" if language == "zh" else ".en"

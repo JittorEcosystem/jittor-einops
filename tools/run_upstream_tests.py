@@ -4,8 +4,8 @@
 The snapshot under `upstream/snapshot/` is the provenance copy; the tests import
 the pinned upstream package installed in this environment, never package code
 copied into the repository. The evidence file is written outside the repository
-and grants no support status by itself: review it and import with
-`python tools/support_matrix.py --record ... --case ... --device ...`.
+and grants no support status by itself. Review it before importing with
+`python tools/support_matrix.py --record-suite ... --device ...`.
 """
 
 import argparse
@@ -19,18 +19,29 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-def measured_hardware():
-    """Read the accelerator identity from the vendor tool, not from a typed label."""
+def measured_hardware(device):
+    """Probe only the requested device family."""
     import re
-    for command in (["npu-smi", "info"],
-                    ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"]):
-        try:
-            out = subprocess.run(command, capture_output=True, text=True, timeout=30).stdout
-        except Exception:
-            continue
+    if device == "cpu":
+        info = pathlib.Path("/proc/cpuinfo")
+        if info.exists():
+            match = re.search(r"^model name\s*:\s*(.+)$", info.read_text(), re.MULTILINE)
+            if match:
+                return match.group(1), match.group(1)
+        return "", ""
+    commands = {"cuda": ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+                "ascend": ["npu-smi", "info"]}
+    if device not in commands:
+        return "", ""
+    try:
+        out = subprocess.run(commands[device], capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return "", ""
+    if device == "ascend":
         match = re.search(r"\b(910[A-Z]?\d*[A-Z0-9-]*)\b", out)
         if match:
             return "Ascend " + match.group(1), out[:4000]
+    else:
         match = re.search(r"(NVIDIA[^\n,]+)", out)
         if match:
             return match.group(1).strip(), out[:4000]
@@ -58,11 +69,20 @@ def main(argv=None):
                         help="output path outside the repository")
     parser.add_argument("--hardware", default=os.environ.get("JITTOR_HARDWARE", ""),
                         help="measured chip model, not a vendor family")
+    parser.add_argument("--device-count", type=int, default=1, help="devices used by the suite")
     parser.add_argument("--pytest-arg", action="append", default=[])
     args = parser.parse_args(argv)
+    if args.device_count < 1 or (args.device in ("cpu", "cuda") and args.device_count != 1):
+        parser.error("CPU and CUDA suites use one device. Other device counts must be positive.")
     lock = json.loads((ROOT / "upstream" / "lock.json").read_text(encoding="utf-8"))
     framework = json.loads((ROOT / "compatibility.json").read_text(encoding="utf-8"))["framework_source"]
-    probed, probe_output = measured_hardware()
+    versions = installed_versions(lock)
+    if args.device in ("cpu", "cuda"):
+        expected = {"jittor": framework["version"], "jittor-compat": framework["version"],
+                    lock["package"]: lock["version"].removeprefix("v")}
+        if versions != expected:
+            parser.error(f"expected {expected}, found {versions}")
+    probed, probe_output = measured_hardware(args.device)
     if args.hardware and probed and args.hardware != probed:
         parser.error("--hardware %r differs from the measured %r" % (args.hardware, probed))
     hardware = args.hardware or probed
@@ -74,23 +94,28 @@ def main(argv=None):
     if args.suite not in suites:
         parser.error("unknown suite: " + args.suite)
     platform_skips = suite_document.get("run_platform_skips", [])
-    run_env = None
+    run_env = dict(os.environ, JITTOR_DEVICE=args.device)
+    run_env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(ROOT / "tools"), run_env.get("PYTHONPATH")]))
+    audit = args.evidence.with_suffix(".audit.json")
+    device_args = []
+    if args.device in ("cpu", "cuda"):
+        run_env.update(EINOPS_TEST_BACKENDS="numpy,torch", JITTOR_TORCH_SHIM="1", JITTOR_TORCH_ALLOW_STUB="0",
+                       EINOPS_AUDIT=str(audit.resolve()))
+        audit.unlink(missing_ok=True)
+        device_args = ["-p", "device_checks"]
     platform_args = []
     if platform_skips:
-        import os as _os
-        run_env = dict(_os.environ)
         run_env["JITTOR_RUN_PLATFORM_SKIPS"] = "\n".join(platform_skips)
-        run_env["PYTHONPATH"] = str(ROOT / "tools") + (
-            _os.pathsep + run_env["PYTHONPATH"] if run_env.get("PYTHONPATH") else "")
         platform_args = ["-p", "platform_skips"]
     snapshot = ROOT / "upstream" / "snapshot"
     selected = list(suites[args.suite])
     for rel in selected:
         if not (snapshot / rel.split("::", 1)[0]).is_file():
             parser.error("missing snapshot file: " + rel)
-    report = args.evidence.with_suffix(args.evidence.suffix + ".junit.xml")
+    report = args.evidence.with_suffix(args.evidence.suffix + ".junit.xml").resolve()
+    report.unlink(missing_ok=True)
     command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-               "--junitxml", str(report), *args.pytest_arg, *platform_args, *selected]
+               "--junitxml", str(report), *args.pytest_arg, *device_args, *platform_args, *selected]
     code = subprocess.call(command, cwd=snapshot, env=run_env)
     nodes = []
     failed_nodes = []
@@ -127,6 +152,7 @@ def main(argv=None):
         "schema_version": 1,
         "backend": "jittor",
         "device": args.device,
+        "device_count": args.device_count,
         "hardware": hardware,
         "hardware_source": "probe" if probed else "argument",
         "hardware_probe": probe_output,
@@ -144,10 +170,14 @@ def main(argv=None):
         "platform_skip_override": platform_skips,
         "upstream_commit": lock["commit"],
         "upstream_version": lock["version"],
-        "versions": installed_versions(lock),
+        "versions": versions,
         "recorded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         **counts,
     }
+    if device_args and audit.exists():
+        evidence["placement"] = json.loads(audit.read_text())
+    elif device_args and not code:
+        parser.error("missing device audit")
     args.evidence.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print("exit %d, %d collected, %d passed, %d failed, %d skipped"
           % (code, counts["collected"], counts["passed"], counts["failed"], counts["skipped"]))

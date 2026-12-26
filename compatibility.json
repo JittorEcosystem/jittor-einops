@@ -1,16 +1,15 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-11-18",
+  "recorded_date": "2026-12-27",
   "package": "jittor-einops",
   "module": "jittor_einops",
   "version": "2.0.0.dev1",
   "framework_source": {
-    "repository": "https://github.com/uyzhang/jittor",
-    "commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-    "version": "2.0.2",
+    "repository": "https://github.com/Jittor/jittor",
+    "commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+    "version": "2.0.0",
     "required_capability": "backend_compute_stream_acquire",
-    "upstream_repository": "https://github.com/Jittor/jittor",
-    "integration_branch": "task/compat-ascend-2.0.2"
+    "integration_branch": "master"
   },
   "upstream": {
     "package": "einops",
@@ -21,8 +20,9 @@
   "entry_point": "jittor_einops",
   "validation": {
     "host": "pins, task/scope model, upstream example inventory and packaging",
-    "ascend": "unverified in this checkout: needs the pinned upstream checkout on a device",
-    "cuda": "unverified in this checkout",
-    "rocm": "unsupported"
+    "ascend": "historical only, see support/results.json",
+    "cuda": "see docs/validation.en.md",
+    "rocm": "unsupported",
+    "cpu": "see docs/validation.en.md"
   }
 }

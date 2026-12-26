@@ -9,15 +9,15 @@
 
 | 组件 | 配套版本 |
 |---|---|
-| einops | v0.8.2 / `1f2268c5` |
-| Jittor core | 2.0.2 / `f0e862552` |
-| jittor-compat | 2.0.2 / `f0e862552` |
+| einops | 0.8.2 |
+| 测试与教程源码 | `1f2268c5` (0.9.0) |
+| Jittor core | 2.0.0 / `5683a577147d` |
+| jittor-compat | 2.0.0 / `5683a577147d` |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
-已通过 **10 项 host 契约与工具测试**（pin 自洽、任务/范围模型、文档生成、打包检查）；
-`support/tasks.json` 登记了 4 个**上游固定提交的官方示例**（路径见
-[功能与芯片支持](docs/support.md)）。设备侧状态与证据以[功能与芯片支持](docs/support.md)与[验证记录](docs/validation.md)为准：
-每条状态都绑定当前 pin 的执行记录，或写明阻塞原因；升级规则见[开发与维护](docs/development.md)。
+[支持表](docs/support.md)覆盖四本官方教程和两个选定测试套件。
+[验证记录](docs/validation.md)列出实际执行设备、尚未支持的 `torch.compile(fullgraph=True)`
+和 TokenMixer 轴名问题。Ascend 仅保留历史验证。15 项主机测试检查集成契约。
 
 ## 开始使用
 

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,10 +8,12 @@ version = "2.0.0.dev1"
 description = "Version-pinned einops integration for Jittor and jittor-compat"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {file = "LICENSE.txt"}
+license = "Apache-2.0"
+license-files = ["LICENSE.txt"]
 dependencies = [
-    "jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/f0e8625527aa39b62280ba936ada1c791ac2158d",
-    "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/f0e8625527aa39b62280ba936ada1c791ac2158d#subdirectory=compat",
+    "einops==0.8.2",
+    "jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+    "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/5683a577147dfe23ddb0fe9a6a414d165d97fb59#subdirectory=compat",
 ]
 
 [project.urls]

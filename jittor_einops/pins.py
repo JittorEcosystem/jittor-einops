@@ -8,9 +8,9 @@ PACKAGE = "jittor-einops"
 MODULE = "jittor_einops"
 VERSION = "2.0.0.dev1"
 
-FRAMEWORK_REPOSITORY = "https://github.com/uyzhang/jittor"
-FRAMEWORK_COMMIT = "f0e8625527aa39b62280ba936ada1c791ac2158d"
-FRAMEWORK_VERSION = "2.0.2"
+FRAMEWORK_REPOSITORY = "https://github.com/Jittor/jittor"
+FRAMEWORK_COMMIT = "5683a577147dfe23ddb0fe9a6a414d165d97fb59"
+FRAMEWORK_VERSION = "2.0.0"
 REQUIRED_FRAMEWORK_CAPABILITY = "backend_compute_stream_acquire"
 
 UPSTREAM_PACKAGE = "einops"
@@ -44,7 +44,7 @@ def verify_runtime(versions):
     """Reject an installed set that differs from the pin.
 
     `versions` maps distribution name to the installed version string, for example
-    {"jittor": "2.0.2", "jittor-compat": "2.0.2", "<upstream>": "<version>"}.
+    {"jittor": "2.0.0", "jittor-compat": "2.0.0", "<upstream>": "<version>"}.
     Returns True or raises RuntimeError listing every mismatch.
     """
     expected = {
