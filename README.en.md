@@ -1,6 +1,6 @@
 # Jittor einops
 
-[English](README.md) · [Documentation](docs/index.en.md)
+[中文](README.md) · [Documentation](docs/index.en.md)
 
 A **Jittor + jittor-compat** integration for the pinned **einops**. After installing
 and enabling the Jittor front end, keep using the official API within the declared
@@ -11,17 +11,16 @@ modifies no upstream code.
 
 | Component | Pinned version |
 |---|---|
-| einops | v0.8.2 / `1f2268c5` |
-| Jittor core | 2.0.2 / `f0e862552` |
-| jittor-compat | 2.0.2 / `f0e862552` |
+| einops | 0.8.2 |
+| Test and tutorial source | `1f2268c5` (0.9.0) |
+| Jittor core | 2.0.0 / `5683a577147d` |
+| jittor-compat | 2.0.0 / `5683a577147d` |
 | This adapter | 2.0.0.dev1 (development) |
 
-**10 host contracts and tooling tests** pass (pin agreement, task/scope
-model, documentation rendering and packaging); `support/tasks.json` registers
-4 **official upstream examples at the pinned commit** (paths on the [support page](docs/support.en.md)). Device states and
-evidence live on the [support](docs/support.en.md) and [validation](docs/validation.en.md)
-pages: every state binds a run for the current pin or names its blocker, and the
-upgrade rules are in `docs/development.md`.
+The [support matrix](docs/support.en.md) covers four official notebooks and two
+selected test suites. See [validation](docs/validation.en.md) for device placement,
+the unsupported `torch.compile(fullgraph=True)` option and the TokenMixer axis typo.
+Ascend evidence is historical. The 15 host checks cover the integration contracts.
 
 ## Getting started
 

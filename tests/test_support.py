@@ -29,7 +29,7 @@ class TestSupport(unittest.TestCase):
 
     def test_every_case_declares_every_backend(self):
         scope = load("support/scope.json")
-        allowed = {"unverified", "bounded_pass", "blocked", "not_applicable"}
+        allowed = {"unverified", "bounded_pass", "partial", "blocked", "not_applicable"}
         for case in scope["cases"]:
             self.assertEqual(set(case["backends"]), {"cpu", "cuda", "rocm", "ascend"}, case["id"])
             for device, claim in case["backends"].items():
@@ -52,6 +52,7 @@ class TestSupport(unittest.TestCase):
         lock = load("upstream/lock.json")
         root = ROOT / lock.get("snapshot_root", "upstream/snapshot")
         suites = load("support/upstream-suites.json")["suites"]
+        self.assertEqual(lock["test_suites"], suites)
         self.assertTrue(suites, "no official suite is selected")
         for name, paths in suites.items():
             self.assertTrue(paths, name)
@@ -61,6 +62,7 @@ class TestSupport(unittest.TestCase):
     def test_lock_matches_the_compatibility_pin(self):
         lock = load("upstream/lock.json")
         compat = load("compatibility.json")
+        self.assertEqual(lock["framework_source"], compat["framework_source"])
         self.assertEqual(lock["commit"], compat["upstream"]["commit"])
         self.assertEqual(lock["version"], compat["upstream"]["version"])
 

@@ -10,6 +10,8 @@ class TestPins(unittest.TestCase):
         data = pkg.compatibility()
         self.assertEqual(data["package"], "jittor-einops")
         self.assertEqual(data["module"], "jittor_einops")
+        self.assertEqual(data["framework_source"]["repository"], pkg.pins.FRAMEWORK_REPOSITORY)
+        self.assertEqual(data["framework_source"]["required_capability"], pkg.pins.REQUIRED_FRAMEWORK_CAPABILITY)
         self.assertEqual(data["framework_source"]["commit"], pkg.pins.FRAMEWORK_COMMIT)
         self.assertEqual(data["framework_source"]["version"], pkg.pins.FRAMEWORK_VERSION)
         self.assertEqual(data["upstream"]["package"], pkg.pins.UPSTREAM_PACKAGE)

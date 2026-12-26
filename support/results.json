@@ -1,40 +1,28 @@
 {
   "schema_version": 1,
   "host": {
-    "passed": 10,
+    "passed": 15,
     "skipped": 0,
     "command": "python tools/run_host_tests.py"
   },
-  "official_runs": {},
   "suites": {
-    "smoke:ascend": {
+    "smoke:cpu": {
       "schema_version": 1,
       "backend": "jittor",
-      "device": "ascend",
-      "hardware": "Ascend 910B3",
+      "device": "cpu",
+      "device_count": 1,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
       "hardware_source": "probe",
-      "hardware_probe": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.5.1                   Version: 25.5.1                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 0     910B3               | OK            | 98.0        37                0    / 0             |\n| 0                         | 0000:C1:00.0  | 0           0    / 0          3550 / 65536         |\n+===========================+===============+====================================================+\n| 1     910B3               | OK            | 89.2        36                0    / 0             |\n| 0                         | 0000:C2:00.0  | 0           0    / 0          57279/ 65536         |\n+===========================+===============+====================================================+\n| 2     910B3               | OK            | 87.9        39                0    / 0             |\n| 0                         | 0000:81:00.0  | 0           0    / 0          3471 / 65536         |\n+===========================+===============+====================================================+\n| 3     910B3               | OK            | 95.6        37                0    / 0             |\n| 0                         | 0000:82:00.0  | 0           0    / 0          3427 / 65536         |\n+===========================+===============+====================================================+\n| 4     910B3               | OK            | 94.5        43                0    / 0             |\n| 0                         | 0000:01:00.0  | 0           0    / 0          60593/ 65536         |\n+===========================+===============+====================================================+\n| 5     910B3               | OK            | 95.3        41                0    / 0             |\n| 0                         | 0000:02:00.0  | 0           0    / 0          3754 / 65536         |\n+===========================+===============+====================================================+\n| 6     910B3               | OK            | 90.6        44                0    / 0             |\n| 0                         | 0000:41:00.0  | 0           0    / 0          3468 / 65536         |\n+===========================+===============+====================================================+\n| 7     910B3               | OK            | 92.4        43                0    / 0             |\n| 0                         | 0000:42:00.0  | 0           0    / 0          60585/ 65536         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| 0       0                 | 3286210       | python                   | 112                     |\n| 0       0                 | 3179338       | python                   | 114                     |\n+===========================+===============+====================================================+\n| 1       0                 | 177980        | VLLMEngineCor            | 53761                   |\n+===========================+===============+====================================================+\n| No running processes found in NPU 2                                                            |\n+===========================+===============+====================================================+\n| No running processes found in NPU 3   ",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "framework_repository": "https://github.com/uyzhang/jittor",
-      "integration_branch": "task/compat-ascend-2.0.2",
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "framework_repository": "https://github.com/Jittor/jittor",
+      "integration_branch": "master",
       "suite": "smoke",
       "suites": {
         "smoke": [
           "einops/tests/test_ops.py"
         ]
       },
-      "command": [
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
-        "-m",
-        "pytest",
-        "-q",
-        "-p",
-        "no:cacheprovider",
-        "--junitxml",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/F8-jittor-einops-smoke.json.junit.xml",
-        "einops/tests/test_ops.py"
-      ],
-      "exit_code": 0,
+      "exit_code": 1,
       "nodes": [
         "upstream.snapshot.einops.tests.test_ops::test_collapsed_ellipsis_errors_out",
         "upstream.snapshot.einops.tests.test_ops::test_ellipsis_ops_numpy",
@@ -58,402 +46,602 @@
         "upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape",
         "upstream.snapshot.einops.tests.test_ops::test_reduction_imperatives_booleans"
       ],
-      "failed_nodes": [],
-      "skipped_nodes": [],
-      "not_applicable": [],
-      "platform_skip_override": [],
+      "failed_nodes": [
+        "upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape"
+      ],
       "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
       "upstream_version": "v0.8.2",
       "versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
+        "jittor": "2.0.0",
+        "jittor-compat": "2.0.0",
         "einops": "0.8.2"
       },
-      "recorded_at": "2026-11-19T13:00:51.348220+00:00",
+      "recorded_at": "2026-12-26T19:59:29.008205+00:00",
+      "collected": 21,
+      "passed": 20,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0,
+      "placement": {
+        "einops": "0.8.2",
+        "device": "cpu",
+        "inputs": 226,
+        "outputs": 223,
+        "fallback_attempts": 0
+      },
+      "command": "python tools/run_upstream_tests.py --suite smoke --device cpu --evidence \"$STATE/cpu-smoke.json\""
+    },
+    "einsum:cpu": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cpu",
+      "device_count": 1,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "hardware_source": "probe",
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "framework_repository": "https://github.com/Jittor/jittor",
+      "integration_branch": "master",
+      "suite": "einsum",
+      "suites": {
+        "einsum": [
+          "einops/tests/test_einsum.py"
+        ]
+      },
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.einops.tests.test_einsum::test_layer",
+        "upstream.snapshot.einops.tests.test_einsum::test_functional",
+        "upstream.snapshot.einops.tests.test_einsum::test_functional_symbolic",
+        "upstream.snapshot.einops.tests.test_einsum::test_functional_errors"
+      ],
+      "failed_nodes": [],
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "upstream_version": "v0.8.2",
+      "versions": {
+        "jittor": "2.0.0",
+        "jittor-compat": "2.0.0",
+        "einops": "0.8.2"
+      },
+      "recorded_at": "2026-12-26T19:59:32.773577+00:00",
+      "collected": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "placement": {
+        "einops": "0.8.2",
+        "device": "cpu",
+        "inputs": 30,
+        "outputs": 37,
+        "fallback_attempts": 0
+      },
+      "command": "python tools/run_upstream_tests.py --suite einsum --device cpu --evidence \"$STATE/cpu-einsum.json\""
+    },
+    "smoke:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "device_count": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_source": "probe",
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "framework_repository": "https://github.com/Jittor/jittor",
+      "integration_branch": "master",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "einops/tests/test_ops.py"
+        ]
+      },
+      "exit_code": 1,
+      "nodes": [
+        "upstream.snapshot.einops.tests.test_ops::test_collapsed_ellipsis_errors_out",
+        "upstream.snapshot.einops.tests.test_ops::test_ellipsis_ops_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_ellipsis_ops_imperative",
+        "upstream.snapshot.einops.tests.test_ops::test_rearrange_consistency_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_rearrange_permutations_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_stress_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_with_callable_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_enumerating_directions",
+        "upstream.snapshot.einops.tests.test_ops::test_concatenations_and_stacking",
+        "upstream.snapshot.einops.tests.test_ops::test_gradients_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_tiling_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_tiling_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_anonymous_axes",
+        "upstream.snapshot.einops.tests.test_ops::test_list_inputs",
+        "upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_imperatives_booleans"
+      ],
+      "failed_nodes": [
+        "upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape"
+      ],
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "upstream_version": "v0.8.2",
+      "versions": {
+        "jittor": "2.0.0",
+        "jittor-compat": "2.0.0",
+        "einops": "0.8.2"
+      },
+      "recorded_at": "2026-12-26T20:34:04.952417+00:00",
+      "collected": 21,
+      "passed": 20,
+      "failed": 1,
+      "skipped": 0,
+      "errors": 0,
+      "placement": {
+        "einops": "0.8.2",
+        "device": "cuda",
+        "inputs": 226,
+        "outputs": 223,
+        "fallback_attempts": 0
+      },
+      "command": "python tools/run_upstream_tests.py --suite smoke --device cuda --evidence \"$STATE/cuda-smoke.json\""
+    },
+    "einsum:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "device_count": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_source": "probe",
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "framework_repository": "https://github.com/Jittor/jittor",
+      "integration_branch": "master",
+      "suite": "einsum",
+      "suites": {
+        "einsum": [
+          "einops/tests/test_einsum.py"
+        ]
+      },
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.einops.tests.test_einsum::test_layer",
+        "upstream.snapshot.einops.tests.test_einsum::test_functional",
+        "upstream.snapshot.einops.tests.test_einsum::test_functional_symbolic",
+        "upstream.snapshot.einops.tests.test_einsum::test_functional_errors"
+      ],
+      "failed_nodes": [],
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "upstream_version": "v0.8.2",
+      "versions": {
+        "jittor": "2.0.0",
+        "jittor-compat": "2.0.0",
+        "einops": "0.8.2"
+      },
+      "recorded_at": "2026-12-26T20:35:24.646218+00:00",
+      "collected": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "placement": {
+        "einops": "0.8.2",
+        "device": "cuda",
+        "inputs": 30,
+        "outputs": 37,
+        "fallback_attempts": 0
+      },
+      "command": "python tools/run_upstream_tests.py --suite einsum --device cuda --evidence \"$STATE/cuda-einsum.json\""
+    }
+  },
+  "broader_tests": {
+    "cpu": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cpu",
+      "device_count": 1,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "collected": 70,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 9,
+      "passed": 58,
+      "suite": "full",
+      "placement": {
+        "einops": "0.9.0",
+        "device": "cpu",
+        "inputs": 521,
+        "outputs": 887,
+        "fallback_attempts": 0
+      },
+      "failed_nodes": [
+        "einops.tests.test_ops::test_torch_compile_with_dynamic_shape",
+        "einops.tests.test_other::test_torch_compile_for_functions",
+        "einops.tests.test_other::test_torch_compile_for_layers"
+      ],
+      "skipped_nodes": [
+        "einops.tests.test_array_api::test_rearrange_array_api",
+        "einops.tests.test_array_api::test_reduce_array_api",
+        "einops.tests.test_array_api::test_reductions_any_all_for_array_api",
+        "einops.tests.test_array_api::test_repeat_array_api",
+        "einops.tests.test_layers::test_keras_layer",
+        "einops.tests.test_layers::test_flax_layers",
+        "einops.tests.test_other::test_parse_shape_symbolic[backend0]",
+        "einops.tests.test_other::test_parse_shape_symbolic_ellipsis[backend0]",
+        "einops.tests.test_packing::test_pack_unpack_array_api"
+      ],
+      "recorded_at": "2026-12-27T03:45:24.165375",
+      "backends": [
+        "numpy",
+        "torch"
+      ],
+      "native_control": {
+        "torch": "2.11.0+cu128",
+        "scope": "full",
+        "collected": 70,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 9,
+        "passed": 61
+      }
+    },
+    "cuda": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cuda",
+      "device_count": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "collected": 70,
+      "failed": 3,
+      "errors": 0,
+      "skipped": 9,
+      "passed": 58,
+      "suite": "full",
+      "placement": {
+        "einops": "0.9.0",
+        "device": "cuda",
+        "inputs": 521,
+        "outputs": 887,
+        "fallback_attempts": 0
+      },
+      "failed_nodes": [
+        "einops.tests.test_ops::test_torch_compile_with_dynamic_shape",
+        "einops.tests.test_other::test_torch_compile_for_functions",
+        "einops.tests.test_other::test_torch_compile_for_layers"
+      ],
+      "skipped_nodes": [
+        "einops.tests.test_array_api::test_rearrange_array_api",
+        "einops.tests.test_array_api::test_reduce_array_api",
+        "einops.tests.test_array_api::test_reductions_any_all_for_array_api",
+        "einops.tests.test_array_api::test_repeat_array_api",
+        "einops.tests.test_layers::test_keras_layer",
+        "einops.tests.test_layers::test_flax_layers",
+        "einops.tests.test_other::test_parse_shape_symbolic[backend0]",
+        "einops.tests.test_other::test_parse_shape_symbolic_ellipsis[backend0]",
+        "einops.tests.test_packing::test_pack_unpack_array_api"
+      ],
+      "recorded_at": "2026-12-27T04:35:28.961779",
+      "backends": [
+        "numpy",
+        "torch"
+      ],
+      "native_control": {
+        "torch": "2.11.0+cu128",
+        "scope": "three fullgraph tests only",
+        "collected": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 3
+      }
+    }
+  },
+  "minimal": {
+    "cpu": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cpu",
+      "device_count": 1,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "command": "JITTOR_DEVICE=cpu python examples/minimal.py",
+      "exit_code": 0,
+      "fallback_attempts": 0,
+      "sums": [
+        7140,
+        357,
+        14280
+      ]
+    },
+    "cuda": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cuda",
+      "device_count": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "command": "JITTOR_DEVICE=cuda python examples/minimal.py",
+      "exit_code": 0,
+      "fallback_attempts": 0,
+      "sums": [
+        7140,
+        357,
+        14280
+      ]
+    }
+  },
+  "example_runs": {
+    "example:1-einops-basics:cpu": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cpu",
+      "device_count": 1,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "einops": "0.8.2",
+      "jittor": "2.0.0",
+      "fallback_attempts": 0,
+      "notebook_sha256": "73f67fa5609ff5af689bccb05cf22df80c229b64a53d03c8158432bded5764ae",
+      "recorded_at": "2026-12-26T19:46:06.277494+00:00",
+      "cells_executed": 52,
+      "kind": "example",
+      "upstream_path": "docs_src/1-einops-basics.ipynb",
+      "exit_code": 0,
+      "runner": "nbclient",
+      "input_moved_to_cuda": false,
+      "source_control": {
+        "einops": "0.9.0",
+        "recorded_at": "2026-12-26T19:43:28.981465+00:00",
+        "fallback_attempts": 0
+      },
+      "native_control": {
+        "einops": "0.8.2",
+        "torch": "2.11.0+cu128",
+        "recorded_at": "2026-12-26T19:38:18.128473+00:00"
+      }
+    },
+    "example:2-einops-for-deep-learning:cpu": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cpu",
+      "device_count": 1,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "einops": "0.8.2",
+      "jittor": "2.0.0",
+      "grad_sum": 320.0,
+      "fallback_attempts": 0,
+      "notebook_sha256": "3a2ade49f2d67ab068a953a1a1ff8d8ad2a776c92c6d32c84a2df2baee07f0db",
+      "recorded_at": "2026-12-26T19:46:13.212114+00:00",
+      "cells_executed": 32,
+      "kind": "example",
+      "upstream_path": "docs_src/2-einops-for-deep-learning.ipynb",
+      "exit_code": 0,
+      "runner": "nbclient",
+      "input_moved_to_cuda": false,
+      "source_control": {
+        "einops": "0.9.0",
+        "recorded_at": "2026-12-26T19:43:48.738132+00:00",
+        "fallback_attempts": 0
+      },
+      "native_control": {
+        "einops": "0.8.2",
+        "torch": "2.11.0+cu128",
+        "recorded_at": "2026-12-26T19:38:22.968745+00:00"
+      }
+    },
+    "example:3-einmix-layer:cpu": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cpu",
+      "device_count": 1,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "einops": "0.8.2",
+      "jittor": "2.0.0",
+      "invocation_error": "Dimension hid of weight should be specified",
+      "fallback_attempts": 0,
+      "notebook_sha256": "eb2e903f04d0cc7a8941fafc27b9f1e8e58185631f876d20649ae2677204b819",
+      "recorded_at": "2026-12-26T19:46:19.537010+00:00",
+      "cells_executed": 8,
+      "kind": "example",
+      "upstream_path": "docs_src/3-einmix-layer.ipynb",
+      "exit_code": 0,
+      "runner": "nbclient",
+      "input_moved_to_cuda": false,
+      "supplemental_probe": {
+        "layers": 8,
+        "reference": "torch 2.11.0+cu128",
+        "comparisons": 54,
+        "max_abs_diff": 1.1920928955078125e-07,
+        "fallback_attempts": 0,
+        "dtype": "float32",
+        "tf32": false,
+        "change": "Two hidden=n_hidden arguments replaced with hid=n_hidden in memory for the second TokenMixer only."
+      },
+      "source_control": {
+        "einops": "0.9.0",
+        "recorded_at": "2026-12-26T19:43:59.283831+00:00",
+        "fallback_attempts": 0
+      },
+      "native_control": {
+        "einops": "0.8.2",
+        "torch": "2.11.0+cu128",
+        "recorded_at": "2026-12-26T19:38:27.079773+00:00"
+      }
+    },
+    "example:4-pack-and-unpack:cpu": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cpu",
+      "device_count": 1,
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "einops": "0.8.2",
+      "jittor": "2.0.0",
+      "matching_pairs": 7,
+      "fallback_attempts": 0,
+      "notebook_sha256": "57ed937bbe0831daf3140350700e4a14c4880bdda5e1d339142ff8fc4879dd88",
+      "recorded_at": "2026-12-26T19:46:27.306093+00:00",
+      "cells_executed": 17,
+      "kind": "example",
+      "upstream_path": "docs_src/4-pack-and-unpack.ipynb",
+      "exit_code": 0,
+      "runner": "nbclient",
+      "input_moved_to_cuda": false,
+      "source_control": {
+        "einops": "0.9.0",
+        "recorded_at": "2026-12-26T19:44:21.845450+00:00",
+        "fallback_attempts": 0
+      },
+      "native_control": {
+        "einops": "0.8.2",
+        "torch": "2.11.0+cu128",
+        "recorded_at": "2026-12-26T19:38:32.465255+00:00"
+      }
+    },
+    "example:2-einops-for-deep-learning:cuda": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cuda",
+      "device_count": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "einops": "0.8.2",
+      "jittor": "2.0.0",
+      "grad_sum": 320.0,
+      "fallback_attempts": 0,
+      "notebook_sha256": "3a2ade49f2d67ab068a953a1a1ff8d8ad2a776c92c6d32c84a2df2baee07f0db",
+      "recorded_at": "2026-12-26T20:37:26.751022+00:00",
+      "cells_executed": 32,
+      "kind": "example",
+      "upstream_path": "docs_src/2-einops-for-deep-learning.ipynb",
+      "exit_code": 0,
+      "runner": "nbclient",
+      "input_moved_to_cuda": true,
+      "source_control": {
+        "einops": "0.9.0",
+        "recorded_at": "2026-12-26T20:38:25.205073+00:00",
+        "fallback_attempts": 0
+      },
+      "native_control": {
+        "einops": "0.8.2",
+        "torch": "2.11.0+cu128",
+        "recorded_at": "2026-12-26T20:18:54.688613+00:00"
+      }
+    },
+    "example:3-einmix-layer:cuda": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cuda",
+      "device_count": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "einops": "0.8.2",
+      "jittor": "2.0.0",
+      "invocation_error": "Dimension hid of weight should be specified",
+      "fallback_attempts": 0,
+      "notebook_sha256": "eb2e903f04d0cc7a8941fafc27b9f1e8e58185631f876d20649ae2677204b819",
+      "recorded_at": "2026-12-26T20:37:35.039837+00:00",
+      "cells_executed": 8,
+      "kind": "example",
+      "upstream_path": "docs_src/3-einmix-layer.ipynb",
+      "exit_code": 0,
+      "runner": "nbclient",
+      "input_moved_to_cuda": false,
+      "supplemental_probe": {
+        "layers": 8,
+        "reference": "torch 2.11.0+cu128",
+        "comparisons": 54,
+        "max_abs_diff": 1.1920928955078125e-07,
+        "fallback_attempts": 0,
+        "dtype": "float32",
+        "tf32": false,
+        "change": "Two hidden=n_hidden arguments replaced with hid=n_hidden in memory for the second TokenMixer only."
+      },
+      "source_control": {
+        "einops": "0.9.0",
+        "recorded_at": "2026-12-26T20:38:32.970518+00:00",
+        "fallback_attempts": 0
+      },
+      "native_control": {
+        "einops": "0.8.2",
+        "torch": "2.11.0+cu128",
+        "recorded_at": "2026-12-26T20:18:58.945643+00:00"
+      }
+    },
+    "example:4-pack-and-unpack:cuda": {
+      "framework_commit": "5683a577147dfe23ddb0fe9a6a414d165d97fb59",
+      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+      "device": "cuda",
+      "device_count": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "einops": "0.8.2",
+      "jittor": "2.0.0",
+      "matching_pairs": 7,
+      "fallback_attempts": 0,
+      "notebook_sha256": "57ed937bbe0831daf3140350700e4a14c4880bdda5e1d339142ff8fc4879dd88",
+      "recorded_at": "2026-12-26T20:38:06.927245+00:00",
+      "cells_executed": 17,
+      "kind": "example",
+      "upstream_path": "docs_src/4-pack-and-unpack.ipynb",
+      "exit_code": 0,
+      "runner": "nbclient",
+      "input_moved_to_cuda": true,
+      "source_control": {
+        "einops": "0.9.0",
+        "recorded_at": "2026-12-26T20:38:43.393393+00:00",
+        "fallback_attempts": 0
+      },
+      "native_control": {
+        "einops": "0.8.2",
+        "torch": "2.11.0+cu128",
+        "recorded_at": "2026-12-26T20:19:04.610333+00:00"
+      }
+    }
+  },
+  "historical_ascend": {
+    "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
+    "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
+    "hardware": "Ascend 910B3",
+    "source": "https://github.com/JittorEcosystem/jittor-einops/blob/40ed4c8a72041313ebeeaa8055143fe598b70122/support/results.json",
+    "smoke": {
       "collected": 21,
       "passed": 21,
       "failed": 0,
       "skipped": 0,
-      "errors": 0,
-      "not_applicable_count": 0
+      "recorded_at": "2026-11-19T13:00:51.348220+00:00"
+    },
+    "examples": {
+      "example:1-einops-basics:ascend": {
+        "upstream_path": "docs_src/1-einops-basics.ipynb",
+        "exit_code": 0,
+        "cells_executed": 52,
+        "recorded_at": "2026-11-19T12:37:25.803244+00:00"
+      },
+      "example:2-einops-for-deep-learning:ascend": {
+        "upstream_path": "docs_src/2-einops-for-deep-learning.ipynb",
+        "exit_code": 0,
+        "cells_executed": 32,
+        "recorded_at": "2026-11-19T12:37:25.806231+00:00"
+      },
+      "example:3-einmix-layer:ascend": {
+        "upstream_path": "docs_src/3-einmix-layer.ipynb",
+        "exit_code": 0,
+        "cells_executed": 8,
+        "recorded_at": "2026-11-19T12:37:25.808805+00:00"
+      },
+      "example:4-pack-and-unpack:ascend": {
+        "upstream_path": "docs_src/4-pack-and-unpack.ipynb",
+        "exit_code": 0,
+        "cells_executed": 17,
+        "recorded_at": "2026-11-19T12:37:25.811110+00:00"
+      }
     }
   },
-  "example_runs": {
-    "example:1-einops-basics:ascend": {
-      "schema_version": 1,
-      "kind": "example",
-      "device": "ascend",
-      "hardware": "Ascend 910B3",
-      "hardware_source": "probe",
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "upstream_path": "docs_src/1-einops-basics.ipynb",
-      "command": [
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/tmp-eco/run_nb.py",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/1-einops-basics.ipynb",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-f7/1-einops-basics.executed.ipynb",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs"
-      ],
-      "exit_code": 0,
-      "cells_executed": 52,
-      "recorded_at": "2026-11-19T12:37:25.803244+00:00",
-      "scope": "official notebook docs_src/1-einops-basics.ipynb executed end-to-end with nbclient on Ascend 910B3"
+  "notes": [
+    {
+      "zh": "快照使用 einops 0.8.2。完整测试直接在 `1f2268c5` 的源码树运行，包含相同的快照文件，两组计数不可相加。Torch 输入和导出结果均核验设备，后端回退 0 次。NumPy 与解析测试不代表设备算子。",
+      "en": "The snapshot uses einops 0.8.2. The full suite ran in the `1f2268c5` source tree and includes the same files. Counts overlap. Torch fixtures and exported results were checked for placement with zero backend fallbacks. NumPy and parser tests have no device coverage."
     },
-    "example:2-einops-for-deep-learning:ascend": {
-      "schema_version": 1,
-      "kind": "example",
-      "device": "ascend",
-      "hardware": "Ascend 910B3",
-      "hardware_source": "probe",
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "upstream_path": "docs_src/2-einops-for-deep-learning.ipynb",
-      "command": [
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/tmp-eco/run_nb.py",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/2-einops-for-deep-learning.ipynb",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-f7/2-einops-for-deep-learning.executed.ipynb",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs"
-      ],
-      "exit_code": 0,
-      "cells_executed": 32,
-      "recorded_at": "2026-11-19T12:37:25.806231+00:00",
-      "scope": "official notebook docs_src/2-einops-for-deep-learning.ipynb executed end-to-end with nbclient on Ascend 910B3"
+    {
+      "zh": "3 个失败项均要求 Jittor 尚未支持的 `torch.compile(fullgraph=True)`，未启用空实现。原生 PyTorch 在 CPU 完整测试中通过 61 项、跳过 9 项，在 CUDA 单独复测这 3 项均通过。9 个跳过项覆盖 NumPy 2 的数组接口、Keras、Flax 和符号后端。详见[测试说明](testing.md)。",
+      "en": "All three failures require `torch.compile(fullgraph=True)`, which Jittor rejects. Stubs stayed disabled. Native PyTorch passed 61 tests and skipped nine on CPU and passed all three targeted compilation tests on CUDA. Skips cover NumPy 2 array APIs, Keras, Flax and symbolic backends. See [testing](testing.en.md)."
     },
-    "example:3-einmix-layer:ascend": {
-      "schema_version": 1,
-      "kind": "example",
-      "device": "ascend",
-      "hardware": "Ascend 910B3",
-      "hardware_source": "probe",
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "upstream_path": "docs_src/3-einmix-layer.ipynb",
-      "command": [
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/tmp-eco/run_nb.py",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/3-einmix-layer.ipynb",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-f7/3-einmix-layer.executed.ipynb",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs"
-      ],
-      "exit_code": 0,
-      "cells_executed": 8,
-      "recorded_at": "2026-11-19T12:37:25.808805+00:00",
-      "scope": "official notebook docs_src/3-einmix-layer.ipynb executed end-to-end with nbclient on Ascend 910B3"
+    {
+      "zh": "Ascend 910B3 的[历史记录](https://github.com/JittorEcosystem/jittor-einops/blob/40ed4c8a72041313ebeeaa8055143fe598b70122/support/results.json)来自 Jittor `f0e8625527aa`，不计入当前支持。",
+      "en": "[Historical Ascend 910B3 results](https://github.com/JittorEcosystem/jittor-einops/blob/40ed4c8a72041313ebeeaa8055143fe598b70122/support/results.json) used Jittor `f0e8625527aa` and are excluded from the current totals."
     },
-    "example:4-pack-and-unpack:ascend": {
-      "schema_version": 1,
-      "kind": "example",
-      "device": "ascend",
-      "hardware": "Ascend 910B3",
-      "hardware_source": "probe",
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "upstream_path": "docs_src/4-pack-and-unpack.ipynb",
-      "command": [
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/tmp-eco/run_nb.py",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs_src/4-pack-and-unpack.ipynb",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/einops-f7/4-pack-and-unpack.executed.ipynb",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-src/einops-1f2268c55a25e1d422680a2f22a4c71f4faa7f3d/docs"
-      ],
-      "exit_code": 0,
-      "cells_executed": 17,
-      "recorded_at": "2026-11-19T12:37:25.811110+00:00",
-      "scope": "official notebook docs_src/4-pack-and-unpack.ipynb executed end-to-end with nbclient on Ascend 910B3"
-    },
-    "example:2-einops-for-deep-learning:cuda": {
-      "kind": "example",
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "hardware_count": 1,
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "upstream_path": "docs_src/2-einops-for-deep-learning.ipynb",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "framework_versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "transformers": "5.5.3",
-        "accelerate": "1.10.1",
-        "datasets": "4.4.1"
-      },
-      "entry": "docs_src/2-einops-for-deep-learning.ipynb",
-      "exit_code": 0,
-      "slurm_job_id": "193467",
-      "notebook_executed_cells": [
-        "cell-0",
-        "cell-1",
-        "cell-2",
-        "cell-3",
-        "cell-4",
-        "cell-5",
-        "cell-6",
-        "cell-7",
-        "cell-8",
-        "cell-9",
-        "cell-10",
-        "cell-11",
-        "cell-12",
-        "cell-13",
-        "cell-14",
-        "cell-15",
-        "cell-16",
-        "cell-17",
-        "cell-18",
-        "cell-19",
-        "cell-20",
-        "cell-21",
-        "cell-22",
-        "cell-23",
-        "cell-24",
-        "cell-25",
-        "cell-26",
-        "cell-27",
-        "cell-28",
-        "cell-29",
-        "cell-30",
-        "cell-31",
-        "cell-32"
-      ],
-      "upstream_notebook_sha256": "3a2ade49f2d67ab068a953a1a1ff8d8ad2a776c92c6d32c84a2df2baee07f0db",
-      "cuda_notebook_sha256": "a66e2c3a3c05210d5ab8e637cdeb34f04cad7b2466bdbf05e4ab58c585a6d44a",
-      "device_audit": "EINOPS_CUDA_GRADIENT [10, 32, 100, 200] 320.0",
-      "torch_namespace_owned": true,
-      "native_torch_modules": [],
-      "backend_fallback_attempts": 0,
-      "peak_cuda_bytes": 204803072,
-      "run_log_sha256": "48f96d3250a3e26184940107f1dd175b4d6a734bebc6e1fdc7e562bff6af8b17",
-      "scope": {
-        "zh": "RTX 4090 上执行教程的全部代码单元。将 NumPy 派生的原始输入移到 CUDA，完成重排、归约和反向传播。CUDA 梯度总和为 320.0，后端回退 0 次。",
-        "en": "All tutorial cells ran on one RTX 4090. The original NumPy-derived input was placed on CUDA for rearrangement, reduction and backpropagation. The CUDA gradient sum was 320.0 with zero backend fallback attempts."
-      }
-    },
-    "example:4-pack-and-unpack:cuda": {
-      "kind": "example",
-      "backend": "jittor",
-      "device": "cuda",
-      "hardware": "NVIDIA GeForce RTX 4090",
-      "hardware_count": 1,
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "upstream_path": "docs_src/4-pack-and-unpack.ipynb",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "framework_versions": {
-        "jittor": "2.0.2",
-        "jittor-compat": "2.0.2",
-        "transformers": "5.5.3",
-        "accelerate": "1.10.1",
-        "datasets": "4.4.1"
-      },
-      "entry": "docs_src/4-pack-and-unpack.ipynb",
-      "exit_code": 0,
-      "slurm_job_id": "193467",
-      "notebook_executed_cells": [
-        "cell-0",
-        "cell-1",
-        "cell-2",
-        "cell-3",
-        "cell-4",
-        "cell-5",
-        "cell-6",
-        "cell-7",
-        "cell-8",
-        "cell-9",
-        "cell-10",
-        "cell-11",
-        "cell-12",
-        "cell-13",
-        "cell-14",
-        "cell-15",
-        "cell-16",
-        "cell-17"
-      ],
-      "upstream_notebook_sha256": "57ed937bbe0831daf3140350700e4a14c4880bdda5e1d339142ff8fc4879dd88",
-      "cuda_notebook_sha256": "c57be75f821dc7425ed26f8da1333c555ee17f4cec2e4bcfdd09de7c2ee4b3a1",
-      "device_audit": "EINOPS_PACK_CUDA_OUTPUTS 7 [3, 5, 7, 72]",
-      "torch_namespace_owned": true,
-      "native_torch_modules": [],
-      "backend_fallback_attempts": 0,
-      "peak_cuda_bytes": 32256,
-      "run_log_sha256": "59099ce903ec76824453c8e05543e797f721a9ff0a97dd0a1b9bb51bf35e9c0a",
-      "scope": {
-        "zh": "RTX 4090 上执行教程的全部代码单元。检测样例输入显式放在 CUDA 上，原始和 pack/unpack 实现均返回 7 个 CUDA 张量，通过 notebook 的逐项一致性比较，后端回退 0 次。",
-        "en": "All tutorial cells ran in the RTX 4090 environment. The detection example's input was explicitly placed on CUDA. The original and pack/unpack implementations returned seven CUDA tensors and passed the notebook's elementwise comparisons with zero backend fallback attempts."
-      }
-    },
-    "example:1-einops-basics:cpu": {
-      "kind": "example",
-      "backend": "jittor",
-      "device": "cpu",
-      "hardware": "AMD EPYC 7763 64-Core Processor",
-      "hardware_count": 1,
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "upstream_path": "docs_src/1-einops-basics.ipynb",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "entry": "docs_src/1-einops-basics.ipynb",
-      "exit_code": 0,
-      "slurm_job_id": "194871",
-      "notebook_executed_cells": [
-        "cell-0",
-        "cell-1",
-        "cell-2",
-        "cell-3",
-        "cell-4",
-        "cell-5",
-        "cell-6",
-        "cell-7",
-        "cell-8",
-        "cell-9",
-        "cell-10",
-        "cell-11",
-        "cell-12",
-        "cell-13",
-        "cell-14",
-        "cell-15",
-        "cell-16",
-        "cell-17",
-        "cell-18",
-        "cell-19",
-        "cell-20",
-        "cell-21",
-        "cell-22",
-        "cell-23",
-        "cell-24",
-        "cell-25",
-        "cell-26",
-        "cell-27",
-        "cell-28",
-        "cell-29",
-        "cell-30",
-        "cell-31",
-        "cell-32",
-        "cell-33",
-        "cell-34",
-        "cell-35",
-        "cell-36",
-        "cell-37",
-        "cell-38",
-        "cell-39",
-        "cell-40",
-        "cell-41",
-        "cell-42",
-        "cell-43",
-        "cell-44",
-        "cell-45",
-        "cell-46",
-        "cell-47",
-        "cell-48",
-        "cell-49",
-        "cell-50",
-        "cell-51"
-      ],
-      "upstream_notebook_sha256": "73f67fa5609ff5af689bccb05cf22df80c229b64a53d03c8158432bded5764ae",
-      "run_log_sha256": "74b790dede03878dbad9783fc89e67c8b5919aee4188c41959892048025536a7",
-      "torch_namespace_owned": true,
-      "native_torch_modules": [],
-      "backend_fallback_attempts": 0,
-      "scope": {
-        "zh": "AMD EPYC CPU 上运行原版 NumPy 基础教程的 52 个代码单元。通过原 notebook 的数组一致性断言。",
-        "en": "Ran all 52 code cells of the unchanged NumPy basics tutorial on AMD EPYC CPU. The notebook's array equality assertion passed."
-      }
-    },
-    "example:2-einops-for-deep-learning:cpu": {
-      "kind": "example",
-      "backend": "jittor",
-      "device": "cpu",
-      "hardware": "AMD EPYC 7763 64-Core Processor",
-      "hardware_count": 1,
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "upstream_path": "docs_src/2-einops-for-deep-learning.ipynb",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "entry": "docs_src/2-einops-for-deep-learning.ipynb",
-      "exit_code": 0,
-      "slurm_job_id": "194871",
-      "notebook_executed_cells": [
-        "cell-0",
-        "cell-1",
-        "cell-2",
-        "cell-3",
-        "cell-4",
-        "cell-5",
-        "cell-6",
-        "cell-7",
-        "cell-8",
-        "cell-9",
-        "cell-10",
-        "cell-11",
-        "cell-12",
-        "cell-13",
-        "cell-14",
-        "cell-15",
-        "cell-16",
-        "cell-17",
-        "cell-18",
-        "cell-19",
-        "cell-20",
-        "cell-21",
-        "cell-22",
-        "cell-23",
-        "cell-24",
-        "cell-25",
-        "cell-26",
-        "cell-27",
-        "cell-28",
-        "cell-29",
-        "cell-30",
-        "cell-31"
-      ],
-      "upstream_notebook_sha256": "3a2ade49f2d67ab068a953a1a1ff8d8ad2a776c92c6d32c84a2df2baee07f0db",
-      "run_log_sha256": "afc005b2d13c2c5c87c21fae3576259351895af56daa6af783a8a5ccc0bddb97",
-      "torch_namespace_owned": true,
-      "native_torch_modules": [],
-      "backend_fallback_attempts": 0,
-      "scope": {
-        "zh": "AMD EPYC CPU 上运行原版教程的 32 个代码单元。Jittor Torch 兼容层执行张量重排、归约和反向传播，后端回退 0 次。",
-        "en": "Ran all 32 code cells of the unchanged tutorial on AMD EPYC CPU. The Jittor Torch frontend executed tensor rearrangement, reduction, and backward with zero backend fallback attempts."
-      }
-    },
-    "example:4-pack-and-unpack:cpu": {
-      "kind": "example",
-      "backend": "jittor",
-      "device": "cpu",
-      "hardware": "AMD EPYC 7763 64-Core Processor",
-      "hardware_count": 1,
-      "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
-      "upstream_path": "docs_src/4-pack-and-unpack.ipynb",
-      "framework_commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-      "entry": "docs_src/4-pack-and-unpack.ipynb",
-      "exit_code": 0,
-      "slurm_job_id": "194871",
-      "notebook_executed_cells": [
-        "cell-0",
-        "cell-1",
-        "cell-2",
-        "cell-3",
-        "cell-4",
-        "cell-5",
-        "cell-6",
-        "cell-7",
-        "cell-8",
-        "cell-9",
-        "cell-10",
-        "cell-11",
-        "cell-12",
-        "cell-13",
-        "cell-14",
-        "cell-15",
-        "cell-16"
-      ],
-      "upstream_notebook_sha256": "57ed937bbe0831daf3140350700e4a14c4880bdda5e1d339142ff8fc4879dd88",
-      "run_log_sha256": "192c371656704facb3335c3d4af796c0a02c3b59950cb3150c0952cb9241e0bb",
-      "torch_namespace_owned": true,
-      "native_torch_modules": [],
-      "backend_fallback_attempts": 0,
-      "scope": {
-        "zh": "AMD EPYC CPU 上运行原版教程的 17 个代码单元。两种检测损失实现通过 notebook 的逐项一致性断言，后端回退 0 次。",
-        "en": "Ran all 17 code cells of the unchanged tutorial on AMD EPYC CPU. The two detection-loss implementations passed the notebook's elementwise comparisons with zero backend fallback attempts."
-      }
+    {
+      "zh": "四本官方教程均使用 nbclient 执行，分别核对 0.8.2 发行包、0.9.0 源码与独立 PyTorch 2.11.0+cu128 对照。集成示例 `examples/minimal.py` 的三项求和为 7140、357、14280。详见[性能与数值验证](benchmarks.md)。",
+      "en": "All four notebooks ran with nbclient. Controls used the 0.8.2 release, the 0.9.0 source tree and independent PyTorch 2.11.0+cu128. The integration smoke `examples/minimal.py` returned sums of 7140, 357 and 14280. See [performance and numerical checks](benchmarks.en.md)."
     }
-  }
+  ]
 }

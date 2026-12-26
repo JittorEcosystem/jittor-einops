@@ -1,11 +1,18 @@
 # 安装与使用
 
-1. 按 Jittor 的方式安装 `2.0.2`（`f0e8625527aa39b62280ba936ada1c791ac2158d`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
-2. 在 `https://github.com/arogozhnikov/einops` 按固定提交 `1f2268c55a25e1d422680a2f22a4c71f4faa7f3d` 取上游 checkout；
-3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档
-   运行官方示例（任务与入口见[功能与芯片支持](support.md)）；
-4. 跑一次[上游测试](upstream-guide.md)并把环境、卡数与结果补到[验证记录](validation.md)。
+在独立的 Python 3.11 环境中从仓库根目录安装。使用 Jittor 的 Torch 前端时，将原生 PyTorch 放在另一环境。安装会固定 einops 0.8.2 及同一提交的 Jittor 和 jittor-compat。
 
-原因：纯 Python、零依赖，却几乎无处不在；是最便宜的 compat 金丝雀（rearrange/reduce/repeat 的形状与步幅语义）。
+```bash
+python -m pip install .
+export JITTOR_TORCH_SHIM=1
+JITTOR_DEVICE=cpu python examples/minimal.py
+```
 
-本 checkout 尚未做过设备验证，命令以上游文档为准。
+在已分配的 CUDA 设备上可安装 CUDA 12.8 依赖并重跑示例。
+
+```bash
+python -m pip install 'jittor[cu128] @ https://codeload.github.com/Jittor/jittor/tar.gz/5683a577147dfe23ddb0fe9a6a414d165d97fb59'
+JITTOR_DEVICE=cuda python examples/minimal.py
+```
+
+示例检查重排、均值和重复操作的形状与设备，输出和依次为 7140、357、14280。运行[官方教程](upstream-guide.md)前先阅读[验证范围](validation.md)。
