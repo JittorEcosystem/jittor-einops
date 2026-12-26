@@ -18,7 +18,9 @@ records. Upstream code stays unchanged.
 
 The [support matrix](docs/support.en.md) covers four official notebooks and upstream unit tests.
 On the pinned Jittor master commit, unit tests are **partially verified** on both CPU and CUDA.
-Ascend results are historical. ROCm is outside scope. See [validation](docs/validation.en.md)
+ROCm is outside scope. On Ascend 910B3, all 21 `smoke` nodes and four official notebooks
+**passed** on Jittor `f0e8625527aa`. No Ascend 910B was available to retest `5683a577147d`.
+See [validation](docs/validation.en.md)
 for the `torch.compile(fullgraph=True)` limitation and the TokenMixer axis mismatch.
 
 ## Getting started
@@ -45,7 +47,7 @@ jittor_einops/        version pins and runtime checks
 upstream/             source lock, example inventory and official test snapshot
 tests/                adapter tests
 examples/             the repository's minimal integration example
-support/              the support declaration, task map and current evidence
+support/              the support declaration, task map and validation records
 tools/                tests, support-page rendering, packaging check
 docs/                 user and maintainer documentation
 ```

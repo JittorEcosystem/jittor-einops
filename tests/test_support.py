@@ -5,6 +5,8 @@ import json
 import pathlib
 import unittest
 
+from tools import support_matrix
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
@@ -34,6 +36,28 @@ class TestSupport(unittest.TestCase):
             self.assertEqual(set(case["backends"]), {"cpu", "cuda", "rocm", "ascend"}, case["id"])
             for device, claim in case["backends"].items():
                 self.assertIn(claim["status"], allowed, (case["id"], device))
+
+    def test_ascend_passes_show_the_tested_commit(self):
+        documents = support_matrix.load()
+        scope, _, results, *_ = documents
+        history = results["historical_ascend"]
+        self.assertEqual(history["smoke"]["passed"], 21)
+        self.assertEqual(support_matrix.suite_status(results, "ascend"), "bounded_pass")
+        for case, cells in zip(scope["cases"], (52, 32, 8, 17), strict=True):
+            claim = case["backends"]["ascend"]
+            self.assertEqual(claim["status"], "bounded_pass")
+            self.assertEqual(history["examples"][claim["run_id"]]["cells_executed"], cells)
+        for language, label in (("zh", "通过"), ("en", "Pass")):
+            page = support_matrix.support_page(*documents, language)
+            ascend = [row.split("|")[-2] for row in page.splitlines() if row.startswith("| [")]
+            self.assertEqual(len(ascend), 5)
+            self.assertIn("21", ascend[0])
+            for cell in ascend:
+                self.assertIn("[" + label + "]", cell)
+                self.assertIn("`f0e8625527aa`", cell)
+            validation = support_matrix.validation_page(*documents, language)
+            self.assertIn(history["source"], validation)
+            self.assertIn("Ascend 910B3", validation)
 
     def test_upstream_snapshot_matches_the_lock(self):
         lock = load("upstream/lock.json")

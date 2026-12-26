@@ -14,10 +14,11 @@ Register the upstream path and type in the lock's `examples`. Use that path as t
 
 ## Repeat validation and review evidence
 
-- Follow [testing and acceptance](testing.en.md) on the pinned versions. When a commit changes, move old records out of current results, retain their provenance and withdraw claims lacking fresh evidence. See `historical_ascend` for an example.
+- Follow [testing and acceptance](testing.en.md) on the pinned versions. When the framework pin changes but the upstream commit and scope stay the same, keep a recorded pass until a rerun supersedes it. Identify the tested commit, hardware and original source separately from current results.
+- The `historical_ascend` archive holds the earlier suite and notebook runs. Notebook claims use `historical: true` and `run_id`. New suite results take precedence. After a notebook rerun, remove the historical flag and update the status and scope to reflect the outcome, including any failure.
 - Review the JSON and JUnit reports from `tools/run_upstream_tests.py` and the [device_checks.py](../tools/device_checks.py) audit. Check both commits, hardware model, device count, inputs, outputs, fallbacks, failing nodes and skip reasons. Keep raw files outside the repository. Remove local paths, device indices and other machine identifiers before committing.
 - Import a reviewed selection with `python tools/support_matrix.py --record-suite "$STATE/cpu-smoke.json" --device cpu`. Record the full suite and minimal example separately under `broader_tests` and `minimal` in [results.json](../support/results.json).
-- For an `unverified` or `partial` tutorial that now passes its entire declared scope, use `python tools/support_matrix.py --record-example FILE --case ID --device DEVICE`. This promotes the claim to `bounded_pass`. For incomplete coverage, keep `partial`, record the run in `example_runs` and link it via `run_id` in `scope.json` with limitations in both languages. Executing layer definitions alone gives no evidence of backward execution.
+- If an unverified, partially verified or historically passing tutorial now passes its entire declared scope, use `python tools/support_matrix.py --record-example FILE --case ID --device DEVICE`. This promotes the claim to `bounded_pass`. For incomplete coverage, keep `partial`, record the run in `example_runs` and link it via `run_id` in `scope.json` with limitations in both languages. Executing layer definitions alone gives no evidence of backward execution.
 
 ## Generate pages and submit a PR
 

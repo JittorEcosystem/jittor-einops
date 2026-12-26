@@ -4,7 +4,7 @@
 
 ## Host checks
 
-Run from the repository root. The current [host record](../support/results.json) shows 15 passes and no skips. See [validation](validation.en.md#unit-tests) for separate device results.
+Run from the repository root. The current [host record](../support/results.json) shows 20 passes and no skips. See [validation](validation.en.md#unit-tests) for separate device results.
 
 ```bash
 python -m pip install pytest==7.4.4 build setuptools wheel
@@ -15,7 +15,7 @@ python -m build
 python tools/check_package.py
 ```
 
-`run_host_tests.py` runs all of `tests/`. Run `python -m pytest -q tests/test_evidence.py` alone to check stale commits, device mismatches, fallbacks, missing outputs and suite acceptance rules. The separate package check reads wheels and source distributions from `dist/` by default.
+`run_host_tests.py` runs all of `tests/`. Run `python -m pytest -q tests/test_evidence.py` alone to check historical provenance, stale commits, device mismatches, fallbacks, missing outputs and suite acceptance rules. The separate package check reads wheels and source distributions from `dist/` by default.
 
 ## Reproduce CPU and CUDA results
 
@@ -48,7 +48,11 @@ Add the upstream source to the import path only in the subshell. The full suite 
 
 The [device plugin](../tools/device_checks.py) sets the default device, places NumPy-derived Torch inputs there as leaves, checks placement before export and forbids backend fallbacks. It also disables TF32 on CUDA. Check `einops` and `device` in each audit file. Both `inputs` and `outputs` must be nonzero and `fallback_attempts` must be zero. NumPy-only and parser tests provide no device coverage.
 
-## Current acceptance
+## Ascend coverage
+
+The [Ascend 910B3 runs](validation.en.md#unit-tests) used Jittor `f0e8625527aa`. All 21 `smoke` nodes passed and nbclient completed all four official notebooks. The first uses only NumPy and the third only defines layers. The records omit the placement audit and additional gradient comparisons used in the CPU and CUDA reruns.
+
+## Current CPU and CUDA results
 
 The [CPU and CUDA records](validation.en.md#unit-tests) show the following results on each device.
 
@@ -64,4 +68,4 @@ A selected suite must execute test nodes, exit successfully and have no failures
 
 Install dependencies with `python -m pip install nbclient ipykernel Pillow` and follow the [upstream guide](upstream-guide.en.md) for each notebook. The first uses NumPy only. For CUDA, move the second notebook's `torch.from_numpy(x)` and the fourth's `model_output` to CUDA in memory only. Check that the input gradient sums to 320, all seven output pairs agree across implementations, and gradients and outputs are on the requested device.
 
-The third notebook only defines layers. Instantiating the second TokenMixer separately fails on both Jittor and native PyTorch because `hidden` differs from the axis name `hid`. The [output and gradient comparison](validation.en.md#3-einmix-layer) with two keywords corrected in memory is a separate diagnostic. The original tutorial remains partially verified.
+The third notebook only defines layers. Instantiating the second TokenMixer separately fails on both Jittor and native PyTorch because `hidden` differs from the axis name `hid`. The [output and gradient comparison](validation.en.md#3-einmix-layer) with two keywords corrected in memory is a separate diagnostic. The original tutorial remains partially verified on CPU and CUDA.

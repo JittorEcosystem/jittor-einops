@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "host": {
-    "passed": 15,
+    "passed": 20,
     "skipped": 0,
     "command": "python tools/run_host_tests.py"
   },
@@ -592,56 +592,100 @@
     "upstream_commit": "1f2268c55a25e1d422680a2f22a4c71f4faa7f3d",
     "hardware": "Ascend 910B3",
     "source": "https://github.com/JittorEcosystem/jittor-einops/blob/40ed4c8a72041313ebeeaa8055143fe598b70122/support/results.json",
+    "device": "ascend",
+    "hardware_source": "probe",
+    "framework_repository": "https://github.com/uyzhang/jittor",
+    "versions": {
+      "jittor": "2.0.2",
+      "jittor-compat": "2.0.2",
+      "einops": "0.8.2"
+    },
+    "device_count": null,
     "smoke": {
       "collected": 21,
       "passed": 21,
       "failed": 0,
       "skipped": 0,
-      "recorded_at": "2026-11-19T13:00:51.348220+00:00"
+      "recorded_at": "2026-11-19T13:00:51.348220+00:00",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "einops/tests/test_ops.py"
+        ]
+      },
+      "exit_code": 0,
+      "errors": 0,
+      "nodes": [
+        "upstream.snapshot.einops.tests.test_ops::test_collapsed_ellipsis_errors_out",
+        "upstream.snapshot.einops.tests.test_ops::test_ellipsis_ops_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_ellipsis_ops_imperative",
+        "upstream.snapshot.einops.tests.test_ops::test_rearrange_consistency_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_rearrange_permutations_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_stress_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_with_callable_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_enumerating_directions",
+        "upstream.snapshot.einops.tests.test_ops::test_concatenations_and_stacking",
+        "upstream.snapshot.einops.tests.test_ops::test_gradients_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_tiling_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_tiling_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_numpy",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_imperatives",
+        "upstream.snapshot.einops.tests.test_ops::test_repeat_symbolic",
+        "upstream.snapshot.einops.tests.test_ops::test_anonymous_axes",
+        "upstream.snapshot.einops.tests.test_ops::test_list_inputs",
+        "upstream.snapshot.einops.tests.test_ops::test_torch_compile_with_dynamic_shape",
+        "upstream.snapshot.einops.tests.test_ops::test_reduction_imperatives_booleans"
+      ]
     },
     "examples": {
       "example:1-einops-basics:ascend": {
         "upstream_path": "docs_src/1-einops-basics.ipynb",
         "exit_code": 0,
         "cells_executed": 52,
-        "recorded_at": "2026-11-19T12:37:25.803244+00:00"
+        "recorded_at": "2026-11-19T12:37:25.803244+00:00",
+        "kind": "example"
       },
       "example:2-einops-for-deep-learning:ascend": {
         "upstream_path": "docs_src/2-einops-for-deep-learning.ipynb",
         "exit_code": 0,
         "cells_executed": 32,
-        "recorded_at": "2026-11-19T12:37:25.806231+00:00"
+        "recorded_at": "2026-11-19T12:37:25.806231+00:00",
+        "kind": "example"
       },
       "example:3-einmix-layer:ascend": {
         "upstream_path": "docs_src/3-einmix-layer.ipynb",
         "exit_code": 0,
         "cells_executed": 8,
-        "recorded_at": "2026-11-19T12:37:25.808805+00:00"
+        "recorded_at": "2026-11-19T12:37:25.808805+00:00",
+        "kind": "example"
       },
       "example:4-pack-and-unpack:ascend": {
         "upstream_path": "docs_src/4-pack-and-unpack.ipynb",
         "exit_code": 0,
         "cells_executed": 17,
-        "recorded_at": "2026-11-19T12:37:25.811110+00:00"
+        "recorded_at": "2026-11-19T12:37:25.811110+00:00",
+        "kind": "example"
       }
     }
   },
   "notes": [
     {
-      "zh": "快照使用 einops 0.8.2。完整测试直接在 `1f2268c5` 的源码树运行，包含相同的快照文件，两组计数不可相加。Torch 输入和导出结果均核验设备，后端回退 0 次。NumPy 与解析测试不代表设备算子。",
-      "en": "The snapshot uses einops 0.8.2. The full suite ran in the `1f2268c5` source tree and includes the same files. Counts overlap. Torch fixtures and exported results were checked for placement with zero backend fallbacks. NumPy and parser tests have no device coverage."
+      "zh": "CPU 和 CUDA 的快照使用 einops 0.8.2。完整测试直接在 `1f2268c5` 的源码树运行，包含相同的快照文件，两组计数不可相加。Torch 输入和导出结果均核验设备，后端回退 0 次。NumPy 与解析测试不代表设备算子。",
+      "en": "On CPU and CUDA, the snapshot uses einops 0.8.2. The full suite ran in the `1f2268c5` source tree and includes the same files. Counts overlap. Torch fixtures and exported results were checked for placement with zero backend fallbacks. NumPy and parser tests have no device coverage."
     },
     {
       "zh": "3 个失败项均要求 Jittor 尚未支持的 `torch.compile(fullgraph=True)`，未启用空实现。原生 PyTorch 在 CPU 完整测试中通过 61 项、跳过 9 项，在 CUDA 单独复测这 3 项均通过。9 个跳过项覆盖 NumPy 2 的数组接口、Keras、Flax 和符号后端。详见[测试说明](testing.md)。",
       "en": "All three failures require `torch.compile(fullgraph=True)`, which Jittor rejects. Stubs stayed disabled. Native PyTorch passed 61 tests and skipped nine on CPU and passed all three targeted compilation tests on CUDA. Skips cover NumPy 2 array APIs, Keras, Flax and symbolic backends. See [testing](testing.en.md)."
     },
     {
-      "zh": "Ascend 910B3 的[历史记录](https://github.com/JittorEcosystem/jittor-einops/blob/40ed4c8a72041313ebeeaa8055143fe598b70122/support/results.json)来自 Jittor `f0e8625527aa`，不计入当前支持。",
-      "en": "[Historical Ascend 910B3 results](https://github.com/JittorEcosystem/jittor-einops/blob/40ed4c8a72041313ebeeaa8055143fe598b70122/support/results.json) used Jittor `f0e8625527aa` and are excluded from the current totals."
+      "zh": "Ascend 910B3 的[原始记录](https://github.com/JittorEcosystem/jittor-einops/blob/40ed4c8a72041313ebeeaa8055143fe598b70122/support/results.json)显示，Jittor `f0e8625527aa` 上的 `smoke` 和四本官方教程均通过。原记录未注明用卡数量或张量所在设备。升级至 `5683a577147d` 时，集群没有 Ascend 910B，未能复测，也没有新的失败记录。",
+      "en": "The [original Ascend 910B3 runs](https://github.com/JittorEcosystem/jittor-einops/blob/40ed4c8a72041313ebeeaa8055143fe598b70122/support/results.json) passed `smoke` and all four official notebooks on Jittor `f0e8625527aa`. The records omit the device count and tensor placement audit. At the upgrade to `5683a577147d`, no Ascend 910B was available for a rerun and no new failure was recorded."
     },
     {
-      "zh": "四本官方教程均使用 nbclient 执行，分别核对 0.8.2 发行包、0.9.0 源码与独立 PyTorch 2.11.0+cu128 对照。集成示例 `examples/minimal.py` 的三项求和为 7140、357、14280。详见[性能与数值验证](benchmarks.md)。",
-      "en": "All four notebooks ran with nbclient. Controls used the 0.8.2 release, the 0.9.0 source tree and independent PyTorch 2.11.0+cu128. The integration smoke `examples/minimal.py` returned sums of 7140, 357 and 14280. See [performance and numerical checks](benchmarks.en.md)."
+      "zh": "CPU 和 CUDA 复测使用 nbclient 执行适用的官方教程，分别核对 0.8.2 发行包、0.9.0 源码与独立 PyTorch 2.11.0+cu128 对照。集成示例 `examples/minimal.py` 的三项求和为 7140、357、14280。详见[性能与数值验证](benchmarks.md)。",
+      "en": "CPU and CUDA reruns used nbclient for the applicable notebooks. Controls used the 0.8.2 release, the 0.9.0 source tree and independent PyTorch 2.11.0+cu128. The integration smoke `examples/minimal.py` returned sums of 7140, 357 and 14280. See [performance and numerical checks](benchmarks.en.md)."
     }
   ]
 }
